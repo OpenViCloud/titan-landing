@@ -38,6 +38,7 @@ export default defineConfig({
             { label: 'API tokens', translations: { vi: 'Token API' }, slug: 'docs/guides/api-tokens' },
             { label: 'Public IPv6', translations: { vi: 'IPv6 công khai' }, slug: 'docs/guides/public-ipv6' },
             { label: 'Load balancer', slug: 'docs/guides/load-balancer' },
+            { label: 'Functions', translations: { vi: 'Function' }, slug: 'docs/guides/functions' },
             { label: 'Firewall', translations: { vi: 'Firewall rule' }, slug: 'docs/guides/firewall' },
             { label: 'Billing', translations: { vi: 'Hoá đơn' }, slug: 'docs/guides/billing' },
             { label: 'Your account', translations: { vi: 'Tài khoản' }, slug: 'docs/guides/account' },

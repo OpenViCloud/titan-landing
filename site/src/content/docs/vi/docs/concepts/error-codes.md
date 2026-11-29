@@ -43,6 +43,7 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `VM_AGENT_NOT_READY` | 422 | Bạn mở phiên SSH trong lúc VM còn đang khởi động. | Chờ một phút rồi thử lại. |
 | `VM_SSH_NOT_READY` | 422 | Bạn mở phiên SSH trong lúc VM đã chạy nhưng chưa có SSH server nào sẵn sàng nhận kết nối ở cổng 22: VM còn đang khởi động, hoặc SSH server trong VM đã bị tắt. | Chờ một hai phút rồi thử lại. Nếu vẫn gặp, kiểm tra SSH server trong VM có đang chạy không. |
 | `VM_SESSION_LIMIT_REACHED` | 422 | Tài khoản của bạn đã mở đủ 5 phiên SSH hoặc console. | Đóng bớt một phiên rồi thử lại. |
+| `WEBSOCKET_REQUIRED` | 400 | Route phiên SSH hay console được gọi như request thường, không qua websocket. | Mở phiên từ portal, hoặc bằng `openvicloud vm ssh`. |
 | `VM_CONSOLE_BUSY` | — | VM này đã có một phiên console khác đang mở. Mỗi VM chỉ có một console tại một thời điểm. Mã này chỉ đến dưới dạng lý do đóng kết nối console (close code 4422), không trong body JSON. | Đóng phiên kia rồi kết nối lại. |
 | `VM_CONSOLE_UNAVAILABLE` | — | Không gắn được console của VM, hoặc console kết thúc ngay khi vừa mở. Mã này chỉ đến dưới dạng lý do đóng kết nối console (close code 4422), không trong body JSON. | Thử lại sau. Nếu vẫn gặp, đăng nhập bằng SSH. |
 | `CONSOLE_TICKET_INVALID` | 401 | Một lần kết nối console mang vé bị thiếu, sai dạng, chưa từng được cấp, đã dùng, quá 30 giây, của VM khác, hoặc do người không còn trong tài khoản của bạn lấy. Portal hiện lỗi này là "Phiên không mở được." | Kết nối lại: mỗi lần kết nối có vé mới. |
@@ -114,6 +115,24 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `LOAD_BALANCER_BACKEND_INVALID` | 422 | Một trong các VM bạn chọn làm backend không phải VM của bạn trên network đó. | Chọn VM của bạn trên cùng network. |
 | `LOAD_BALANCER_INVALID_STATE` | 422 | Load balancer đang ở trạng thái không cho phép thao tác này, hoặc network đã hết địa chỉ trống cho load balancer mới. | Tải lại trang để xem trạng thái hiện tại. |
 | `LOAD_BALANCER_VIP_CONFLICT` | 409 | Hai load balancer cùng network xin địa chỉ cùng lúc và được cấp trùng một địa chỉ. | Thử lại. |
+
+## Function
+
+| Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
+|----|------|---------|----------------|
+| `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function, xem [function](/vi/docs/guides/functions/). |
+| `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất và phiên bản đang chạy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
+| `FUNCTION_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 20 function. | Xoá một function không còn cần. |
+| `INVALID_FUNCTION_NAME` | 422 | Tên function không hợp lệ. | Dùng chữ, số, `-` và `_`, bắt đầu bằng chữ hoặc số, tối đa 100 ký tự. |
+| `FUNCTION_RUNTIME_NOT_USABLE` | 422 | Runtime không tồn tại, không còn nhận phiên bản mới, hoặc chưa sẵn sàng ở nơi function chạy. | Chọn runtime trong danh sách, hoặc thử deploy lại sau. |
+| `FUNCTION_CODE_INVALID` | 422 | File zip bị từ chối: không đọc được, có link, có đường dẫn ra ngoài zip hay trùng nhau, giải nén quá 250 MiB hay 20.000 file, thiếu file của handler, hoặc `bootstrap` của Go không phải file chạy Linux x86-64. Trường `title` nói lý do. | Sửa file zip rồi tải lên lại. |
+| `FUNCTION_CODE_TOO_LARGE` | 413 | File zip lớn hơn 50 MiB. | Thu nhỏ file zip, ví dụ bỏ các file function không cần. |
+| `FUNCTION_ARTIFACT_UNAVAILABLE` | 503 | Kho lưu code của function không trả lời lúc tải lên hay lúc deploy. | Thử lại sau vài phút. |
+| `FUNCTION_SECRET_NOT_FOUND` | 404 hoặc 422 | `404`: tài khoản không có secret tên đó. `422`: một phiên bản trỏ tới secret, hoặc phiên bản secret, không còn nữa. | Tạo secret đó, hoặc tải lên phiên bản trỏ tới một secret còn tồn tại. |
+| `FUNCTION_SECRET_EXISTS` | 409 | Bạn đã có secret trùng tên. | Chọn tên khác, hoặc đặt **Giá trị mới** cho secret đó. |
+| `FUNCTION_SECRET_IN_USE` | 409 | Một function đang chạy hoặc đang deploy đọc secret này. Trường `title` nêu các function đó. | Deploy các phiên bản không đọc secret này cho những function đó, rồi xoá. |
+| `FUNCTION_SECRET_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 50 secret. | Xoá một secret không còn cần. |
+| `FUNCTION_LOGS_UNAVAILABLE` | 503 | Kho log không trả lời. | Thử lại sau vài phút. Function của bạn vẫn chạy. |
 
 ## Hoá đơn
 

@@ -19,6 +19,12 @@ A network's default policy decides what happens to traffic that matches no [fire
 - Blocking inbound traffic does not block traffic between VMs of the same network.
 - A network created before this default without a policy — every network created from the portal before then — allows all traffic in both directions. On such a network with public IPv6 enabled, every port of every VM is open to the Internet, and rules cannot close a port. To get the new default, create a new network and create new VMs on it.
 
+## Functions are not available everywhere, and their URLs are public
+
+[Functions](/docs/guides/functions/) run only where OpenViCloud has set them up. Where it has not, the portal has no **Functions** entry in the sidebar.
+
+A function's URL has no access key yet: anyone who knows the URL can call it. Check what the caller sends inside your function, and do not return anything secret to a caller you have not checked.
+
 ## You cannot buy credit in the portal yet
 
 During the beta the portal has no way to buy credit. OpenViCloud adds credit to your wallet. To ask for more, [open an issue](https://github.com/OpenViCloud/titan-support/issues/new/choose) at `OpenViCloud/titan-support` on GitHub and write the **Tenant ID** shown on your **Profile** page. The issue is public: do not write your email or other personal data in it.

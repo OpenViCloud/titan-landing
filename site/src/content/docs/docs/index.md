@@ -22,6 +22,7 @@ Read the [known limitations](/docs/known-limitations/) before you start.
 - [SSH keys and logging in](/docs/guides/ssh-keys/)
 - [Public IPv6](/docs/guides/public-ipv6/)
 - [Load balancers](/docs/guides/load-balancer/)
+- [Functions and function secrets](/docs/guides/functions/)
 - [Firewall rules](/docs/guides/firewall/)
 - [Invoices and paying from the wallet](/docs/guides/billing/)
 - [Your account](/docs/guides/account/)
