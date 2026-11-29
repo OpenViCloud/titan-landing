@@ -43,6 +43,7 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | `VM_AGENT_NOT_READY` | 422 | You opened an SSH session while the VM is still starting. | Wait a minute and try again. |
 | `VM_SSH_NOT_READY` | 422 | You opened an SSH session while the VM is running but no SSH server is listening on port 22 yet: the VM is still booting, or its SSH server is stopped. | Wait a minute or two and try again. If it keeps happening, check that the SSH server inside the VM is running. |
 | `VM_SESSION_LIMIT_REACHED` | 422 | Your account already has 5 SSH or console sessions open. | Close one, then try again. |
+| `WEBSOCKET_REQUIRED` | 400 | An SSH or console session route was called as a plain request, not as a websocket. | Open the session from the portal, or with `openvicloud vm ssh`. |
 | `VM_CONSOLE_BUSY` | — | Another console session is already open on this VM. A VM has one console at a time. This code comes only as the reason the console connection closes with (close code 4422), not in a JSON body. | Close the other session, then connect again. |
 | `VM_CONSOLE_UNAVAILABLE` | — | The VM's console could not be attached, or it ended as it opened. This code comes only as the reason the console connection closes with (close code 4422), not in a JSON body. | Try again later. If it keeps happening, log in over SSH instead. |
 | `CONSOLE_TICKET_INVALID` | 401 | A console connection came with a ticket that is missing, malformed, never issued, already used, older than 30 seconds, for another VM, or got by someone no longer in your account. The portal shows this as "The session could not open." | Connect again: each connection gets a new ticket. |
@@ -114,6 +115,23 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | `LOAD_BALANCER_BACKEND_INVALID` | 422 | One of the VMs you chose as a backend is not one of your VMs on that network. | Choose a VM of yours that is on the same network. |
 | `LOAD_BALANCER_INVALID_STATE` | 422 | The load balancer is in a state that does not allow this action, or the network has no free address left for a new load balancer. | Reload the page to see its current state. |
 | `LOAD_BALANCER_VIP_CONFLICT` | 409 | Two load balancers on the same network requested an address at the same instant and were given the same one. | Try again. |
+
+## Functions
+
+| Code | HTTP | Meaning | What to do |
+|----|------|---------|----------------|
+| `FUNCTION_NOT_FOUND` | 404 | The function does not exist, does not belong to your account, or was deleted. | Reload the functions list. |
+| `FUNCTION_VERSION_NOT_FOUND` | 404 | The version does not exist, belongs to another function, or is no longer kept (only the five newest, the running one and the one being deployed are). | Deploy a version from the **Versions** tab, or upload a new one. |
+| `FUNCTION_QUOTA_EXCEEDED` | 422 | Your account already has 20 functions. | Delete a function you no longer need. |
+| `FUNCTION_RUNTIME_NOT_USABLE` | 422 | The runtime does not exist, no longer takes new versions, or is not ready where the function runs. | Choose a runtime from the list, or try the deploy again later. |
+| `FUNCTION_CODE_INVALID` | 422 | The zip was refused: it cannot be read, has a link, a path outside it or a duplicate path, is over 250 MiB or 20,000 files unzipped, misses the handler's file, or a Go `bootstrap` is not a Linux x86-64 executable. The `title` says which. | Fix the zip and upload again. |
+| `FUNCTION_CODE_TOO_LARGE` | 413 | The zip is over 50 MiB. | Make the zip smaller, for example by leaving out files the function does not need. |
+| `FUNCTION_ARTIFACT_UNAVAILABLE` | 503 | The store for function code did not answer during the upload or the deploy. | Try again in a few minutes. |
+| `FUNCTION_SECRET_NOT_FOUND` | 404 or 422 | `404`: no secret of that name in your account. `422`: a version refers to a secret, or a version of a secret, that does not exist. | Create the secret, or upload a version that refers to an existing one. |
+| `FUNCTION_SECRET_EXISTS` | 409 | You already have a secret with this name. | Choose another name, or set a **New value** on the existing one. |
+| `FUNCTION_SECRET_IN_USE` | 409 | A running or deploying function reads this secret. The `title` names the functions. | Deploy versions of those functions that do not read it, then delete it. |
+| `FUNCTION_SECRET_QUOTA_EXCEEDED` | 422 | Your account already has 50 secrets. | Delete a secret you no longer need. |
+| `FUNCTION_LOGS_UNAVAILABLE` | 503 | The log store did not answer. | Try again in a few minutes. Your functions keep running. |
 
 ## Invoices
 

@@ -19,6 +19,10 @@ Chính sách mặc định của network quyết định traffic không khớp [
 - Chặn chiều vào không chặn traffic giữa các VM cùng network.
 - Network tạo trước khi có mặc định này mà không đặt chính sách — mọi network tạo từ portal trước đó — cho phép mọi traffic cả hai chiều. Trên network như vậy có bật IPv6 công khai, mọi cổng của mọi VM đều mở ra Internet, và rule không đóng được cổng nào. Muốn có mặc định mới, hãy tạo network mới và tạo VM mới trên đó.
 
+## Function chưa có
+
+Function (code trả lời một URL hoặc chạy theo lịch, không cần VM) chưa được cung cấp trên production: thanh bên của portal không có mục Function. Trang [mã lỗi](/vi/docs/concepts/error-codes/#function) và [giới hạn tài khoản](/vi/docs/concepts/quotas/#giới-hạn-cố-định) đã liệt kê mã lỗi và giới hạn của nó.
+
 ## Chưa nạp tiền được trên portal
 
 Trong giai đoạn beta, portal chưa có cách nạp tiền vào ví. OpenViCloud cộng tiền vào ví của bạn. Cần thêm thì [mở issue](https://github.com/OpenViCloud/titan-support/issues/new/choose) ở `OpenViCloud/titan-support` trên GitHub và ghi **Mã tenant** ở trang **Hồ sơ**. Issue là công khai: đừng ghi email hay dữ liệu cá nhân nào khác.
