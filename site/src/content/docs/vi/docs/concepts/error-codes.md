@@ -123,12 +123,11 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất, phiên bản đang chạy và phiên bản đang deploy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 20 function. | Xoá một function không còn cần. |
-| `INVALID_FUNCTION_NAME` | 422 | Tên function không hợp lệ. | Dùng chữ, số, `-` và `_`, bắt đầu bằng chữ hoặc số, tối đa 100 ký tự. |
 | `FUNCTION_RUNTIME_NOT_USABLE` | 422 | Runtime không tồn tại, không còn nhận phiên bản mới, hoặc chưa sẵn sàng ở nơi function chạy. | Chọn runtime trong danh sách, hoặc thử deploy lại sau. |
 | `FUNCTION_CODE_INVALID` | 422 | File zip bị từ chối: không đọc được, có link, có đường dẫn ra ngoài zip hay trùng nhau, giải nén quá 250 MiB hay 20.000 file, thiếu file của handler, hoặc `bootstrap` của Go không phải file chạy Linux x86-64. Trường `title` nói lý do. | Sửa file zip rồi tải lên lại. |
 | `FUNCTION_CODE_TOO_LARGE` | 413 | File zip lớn hơn 50 MiB. | Thu nhỏ file zip, ví dụ bỏ các file function không cần. |
 | `FUNCTION_ARTIFACT_UNAVAILABLE` | 503 | Kho lưu code của function không trả lời lúc tải lên hay lúc deploy. | Thử lại sau vài phút. |
-| `FUNCTION_SECRET_NOT_FOUND` | 404 hoặc 422 | `404`: tài khoản không có secret tên đó. `422`: một phiên bản trỏ tới secret, hoặc phiên bản secret, không còn nữa. | Tạo secret đó, hoặc tải lên phiên bản trỏ tới một secret còn tồn tại. |
+| `FUNCTION_SECRET_NOT_FOUND` | 404 hoặc 422 | `404`: tài khoản không có secret tên đó. `422`: một phiên bản trỏ tới secret, hoặc phiên bản secret, không tồn tại. | Tạo secret đó, hoặc tải lên phiên bản trỏ tới một secret còn tồn tại. |
 | `FUNCTION_SECRET_EXISTS` | 409 | Bạn đã có secret trùng tên. | Chọn tên khác, hoặc đặt **Giá trị mới** cho secret đó. |
 | `FUNCTION_SECRET_IN_USE` | 409 | Một function đang chạy hoặc đang deploy đọc secret này. Trường `title` nêu các function đó. | Deploy các phiên bản không đọc secret này cho những function đó, rồi xoá. |
 | `FUNCTION_SECRET_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 50 secret. | Xoá một secret không còn cần. |

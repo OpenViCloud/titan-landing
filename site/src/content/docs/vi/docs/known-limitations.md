@@ -21,7 +21,7 @@ Chính sách mặc định của network quyết định traffic không khớp [
 
 ## Function chưa có
 
-Function (code trả lời một URL hoặc chạy theo lịch, không cần VM) chưa được cung cấp trên production: thanh bên của portal không có mục **Function**. Trang [mã lỗi](/vi/docs/concepts/error-codes/#function) và [giới hạn tài khoản](/vi/docs/concepts/quotas/#giới-hạn-cố-định) đã liệt kê mã lỗi và giới hạn của nó.
+Function (code trả lời một URL hoặc chạy theo lịch, không cần VM) chưa được cung cấp trên production: thanh bên của portal không có mục Function. Trang [mã lỗi](/vi/docs/concepts/error-codes/#function) và [giới hạn tài khoản](/vi/docs/concepts/quotas/#giới-hạn-cố-định) đã liệt kê mã lỗi và giới hạn của nó.
 
 ## Chưa nạp tiền được trên portal
 

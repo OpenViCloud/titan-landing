@@ -123,12 +123,11 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | `FUNCTION_NOT_FOUND` | 404 | The function does not exist, does not belong to your account, or was deleted. | Reload the functions list. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | The version does not exist, belongs to another function, or is no longer kept (only the five newest, the running one and the one being deployed are). | Deploy a version from the **Versions** tab, or upload a new one. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Your account already has 20 functions. | Delete a function you no longer need. |
-| `INVALID_FUNCTION_NAME` | 422 | The function name is not valid. | Use letters, digits, `-` and `_`, starting with a letter or a digit, at most 100 characters. |
 | `FUNCTION_RUNTIME_NOT_USABLE` | 422 | The runtime does not exist, no longer takes new versions, or is not ready where the function runs. | Choose a runtime from the list, or try the deploy again later. |
 | `FUNCTION_CODE_INVALID` | 422 | The zip was refused: it cannot be read, has a link, a path outside it or a duplicate path, is over 250 MiB or 20,000 files unzipped, misses the handler's file, or a Go `bootstrap` is not a Linux x86-64 executable. The `title` says which. | Fix the zip and upload again. |
 | `FUNCTION_CODE_TOO_LARGE` | 413 | The zip is over 50 MiB. | Make the zip smaller, for example by leaving out files the function does not need. |
 | `FUNCTION_ARTIFACT_UNAVAILABLE` | 503 | The store for function code did not answer during the upload or the deploy. | Try again in a few minutes. |
-| `FUNCTION_SECRET_NOT_FOUND` | 404 or 422 | `404`: no secret of that name in your account. `422`: a version refers to a secret, or a version of a secret, that no longer exists. | Create the secret, or upload a version that refers to an existing one. |
+| `FUNCTION_SECRET_NOT_FOUND` | 404 or 422 | `404`: no secret of that name in your account. `422`: a version refers to a secret, or a version of a secret, that does not exist. | Create the secret, or upload a version that refers to an existing one. |
 | `FUNCTION_SECRET_EXISTS` | 409 | You already have a secret with this name. | Choose another name, or set a **New value** on the existing one. |
 | `FUNCTION_SECRET_IN_USE` | 409 | A running or deploying function reads this secret. The `title` names the functions. | Deploy versions of those functions that do not read it, then delete it. |
 | `FUNCTION_SECRET_QUOTA_EXCEEDED` | 422 | Your account already has 50 secrets. | Delete a secret you no longer need. |

@@ -21,7 +21,7 @@ A network's default policy decides what happens to traffic that matches no [fire
 
 ## Functions are not available yet
 
-Functions (code that answers a URL or runs on a schedule, without a VM) are not offered in production yet: the portal has no **Functions** entry in the sidebar. The [error codes](/docs/concepts/error-codes/#functions) and [account quotas](/docs/concepts/quotas/#fixed-limits) pages already list their codes and limits.
+Functions (code that answers a URL or runs on a schedule, without a VM) are not offered in production yet: the portal sidebar has no Functions entry. The [error codes](/docs/concepts/error-codes/#functions) and [account quotas](/docs/concepts/quotas/#fixed-limits) pages already list their codes and limits.
 
 ## You cannot buy credit in the portal yet
 
