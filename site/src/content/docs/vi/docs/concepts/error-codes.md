@@ -120,8 +120,8 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
-| `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function, xem [function](/vi/docs/guides/functions/). |
-| `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất và phiên bản đang chạy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
+| `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function. |
+| `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất, phiên bản đang chạy và phiên bản đang deploy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 20 function. | Xoá một function không còn cần. |
 | `INVALID_FUNCTION_NAME` | 422 | Tên function không hợp lệ. | Dùng chữ, số, `-` và `_`, bắt đầu bằng chữ hoặc số, tối đa 100 ký tự. |
 | `FUNCTION_RUNTIME_NOT_USABLE` | 422 | Runtime không tồn tại, không còn nhận phiên bản mới, hoặc chưa sẵn sàng ở nơi function chạy. | Chọn runtime trong danh sách, hoặc thử deploy lại sau. |

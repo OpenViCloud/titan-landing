@@ -1,6 +1,6 @@
 ---
 title: Giới hạn tài khoản
-description: Số VM, network, volume, snapshot, firewall rule, SSH key, load balancer, network có IPv6 công khai, phiên và function tối đa mà một tài khoản OpenViCloud được dùng.
+description: Số VM, network, volume, snapshot, firewall rule, SSH key, load balancer, network có IPv6 công khai, phiên, function và function secret tối đa mà một tài khoản OpenViCloud được dùng.
 ---
 
 Mỗi tài khoản OpenViCloud có chín giới hạn. Khi bạn đã dùng hết một giới hạn, OpenViCloud từ chối tạo thêm và trả về mã lỗi tương ứng.
@@ -59,7 +59,7 @@ Các giới hạn này giống nhau cho mọi tài khoản. OpenViCloud không �
 | Function | 20 mỗi tài khoản | `FUNCTION_QUOTA_EXCEEDED` |
 | Function secret | 50 mỗi tài khoản | `FUNCTION_SECRET_QUOTA_EXCEEDED` |
 
-Một function được tính từ lúc tạo tới khi xoá xong. Các giới hạn khác của function ở [function](/vi/docs/guides/functions/#giới-hạn).
+Một function được tính từ lúc tạo tới khi xoá xong.
 
 ## Thay đổi giới hạn
 

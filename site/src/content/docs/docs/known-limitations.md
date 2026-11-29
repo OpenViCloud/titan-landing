@@ -19,11 +19,9 @@ A network's default policy decides what happens to traffic that matches no [fire
 - Blocking inbound traffic does not block traffic between VMs of the same network.
 - A network created before this default without a policy — every network created from the portal before then — allows all traffic in both directions. On such a network with public IPv6 enabled, every port of every VM is open to the Internet, and rules cannot close a port. To get the new default, create a new network and create new VMs on it.
 
-## Functions are not available everywhere, and their URLs are public
+## Functions are not available yet
 
-[Functions](/docs/guides/functions/) run only where OpenViCloud has set them up. Where it has not, the portal has no **Functions** entry in the sidebar.
-
-A function's URL has no access key yet: anyone who knows the URL can call it. Check what the caller sends inside your function, and do not return anything secret to a caller you have not checked.
+Functions (code that answers a URL or runs on a schedule, without a VM) are not offered in production yet: the portal has no **Functions** entry in the sidebar. The [error codes](/docs/concepts/error-codes/#functions) and [account quotas](/docs/concepts/quotas/#fixed-limits) pages already list their codes and limits.
 
 ## You cannot buy credit in the portal yet
 

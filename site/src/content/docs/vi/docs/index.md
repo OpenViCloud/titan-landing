@@ -22,7 +22,6 @@ OpenViCloud cho bạn tạo máy chủ ảo (VM), network riêng và volume, tí
 - [SSH key và đăng nhập](/vi/docs/guides/ssh-keys/)
 - [IPv6 công khai](/vi/docs/guides/public-ipv6/)
 - [Load balancer](/vi/docs/guides/load-balancer/)
-- [Function và function secret](/vi/docs/guides/functions/)
 - [Firewall rule](/vi/docs/guides/firewall/)
 - [Hoá đơn và trả từ ví](/vi/docs/guides/billing/)
 - [Tài khoản của bạn](/vi/docs/guides/account/)

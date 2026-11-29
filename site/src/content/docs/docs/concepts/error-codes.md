@@ -120,8 +120,8 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
-| `FUNCTION_NOT_FOUND` | 404 | The function does not exist, does not belong to your account, or was deleted. | Reload the functions list, see [functions](/docs/guides/functions/). |
-| `FUNCTION_VERSION_NOT_FOUND` | 404 | The version does not exist, belongs to another function, or is no longer kept (only the five newest and the running one are). | Deploy a version from the **Versions** tab, or upload a new one. |
+| `FUNCTION_NOT_FOUND` | 404 | The function does not exist, does not belong to your account, or was deleted. | Reload the functions list. |
+| `FUNCTION_VERSION_NOT_FOUND` | 404 | The version does not exist, belongs to another function, or is no longer kept (only the five newest, the running one and the one being deployed are). | Deploy a version from the **Versions** tab, or upload a new one. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Your account already has 20 functions. | Delete a function you no longer need. |
 | `INVALID_FUNCTION_NAME` | 422 | The function name is not valid. | Use letters, digits, `-` and `_`, starting with a letter or a digit, at most 100 characters. |
 | `FUNCTION_RUNTIME_NOT_USABLE` | 422 | The runtime does not exist, no longer takes new versions, or is not ready where the function runs. | Choose a runtime from the list, or try the deploy again later. |

@@ -19,11 +19,9 @@ Chính sách mặc định của network quyết định traffic không khớp [
 - Chặn chiều vào không chặn traffic giữa các VM cùng network.
 - Network tạo trước khi có mặc định này mà không đặt chính sách — mọi network tạo từ portal trước đó — cho phép mọi traffic cả hai chiều. Trên network như vậy có bật IPv6 công khai, mọi cổng của mọi VM đều mở ra Internet, và rule không đóng được cổng nào. Muốn có mặc định mới, hãy tạo network mới và tạo VM mới trên đó.
 
-## Function chưa có ở mọi nơi, và URL của function là công khai
+## Function chưa có
 
-[Function](/vi/docs/guides/functions/) chỉ chạy ở nơi OpenViCloud đã dựng nó. Ở nơi chưa có, thanh bên của portal không có mục **Function**.
-
-URL của function chưa có khoá truy cập: ai biết URL đều gọi được. Hãy kiểm thứ người gọi gửi tới ngay trong function, và đừng trả thứ gì bí mật cho người gọi mà bạn chưa kiểm.
+Function (code trả lời một URL hoặc chạy theo lịch, không cần VM) chưa được cung cấp trên production: thanh bên của portal không có mục **Function**. Trang [mã lỗi](/vi/docs/concepts/error-codes/#function) và [giới hạn tài khoản](/vi/docs/concepts/quotas/#giới-hạn-cố-định) đã liệt kê mã lỗi và giới hạn của nó.
 
 ## Chưa nạp tiền được trên portal
 
