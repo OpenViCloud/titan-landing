@@ -132,6 +132,8 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `FUNCTION_SECRET_IN_USE` | 409 | Một function đang chạy hoặc đang deploy đọc secret này. Trường `title` nêu các function đó. | Deploy các phiên bản không đọc secret này cho những function đó, rồi xoá. |
 | `FUNCTION_SECRET_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 50 secret. | Xoá một secret không còn cần. |
 | `FUNCTION_LOGS_UNAVAILABLE` | 503 | Kho log không trả lời. | Thử lại sau vài phút. Function của bạn vẫn chạy. |
+| `FUNCTION_KEY_UNSUPPORTED` | 422 | Bạn khoá URL của một function bằng khoá trong khi runtime của phiên bản đang chạy không kiểm tra khoá, hoặc deploy một phiên bản có runtime như vậy lên function đã có khoá. Go không kiểm tra. | Dùng runtime Python hoặc Node.js cho function có khoá, hoặc gỡ khoá trước. |
+| `FUNCTION_KEY_LIMIT` | 422 | Khoá của function này đã đổi tới số lần tối đa (999; lần hỏng và việc gỡ khoá cũng tính). | Tạo function mới và chuyển người gọi sang đó. |
 
 ## Hoá đơn
 
