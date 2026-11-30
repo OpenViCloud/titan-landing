@@ -132,6 +132,8 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | `FUNCTION_SECRET_IN_USE` | 409 | A running or deploying function reads this secret. The `title` names the functions. | Deploy versions of those functions that do not read it, then delete it. |
 | `FUNCTION_SECRET_QUOTA_EXCEEDED` | 422 | Your account already has 50 secrets. | Delete a secret you no longer need. |
 | `FUNCTION_LOGS_UNAVAILABLE` | 503 | The log store did not answer. | Try again in a few minutes. Your functions keep running. |
+| `FUNCTION_KEY_UNSUPPORTED` | 422 | You asked to lock a function's URL with a key (or to deploy a version) while the runtime of the running version does not check keys. Go does not. | Use a Python or Node.js runtime for a function with a key, or remove the key first. |
+| `FUNCTION_KEY_LIMIT` | 422 | The key of this function has been changed the most times it allows (999, failed attempts count). | Create a new function and move your callers to it. |
 
 ## Invoices
 
