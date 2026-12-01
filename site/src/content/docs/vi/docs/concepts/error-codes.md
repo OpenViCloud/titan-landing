@@ -126,7 +126,7 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `FUNCTION_RUNTIME_NOT_USABLE` | 422 | Runtime không tồn tại, không còn nhận phiên bản mới, hoặc chưa sẵn sàng ở nơi function chạy. | Chọn runtime trong danh sách, hoặc thử deploy lại sau. |
 | `FUNCTION_CODE_INVALID` | 422 | File zip bị từ chối: không đọc được, có link, có đường dẫn ra ngoài zip hay trùng nhau, giải nén quá 250 MiB hay 20.000 file, thiếu file của handler, hoặc `bootstrap` của Go không phải file chạy Linux x86-64. Trường `title` nói lý do. | Sửa file zip rồi tải lên lại. |
 | `FUNCTION_CODE_TOO_LARGE` | 413 | File zip lớn hơn 50 MiB. | Thu nhỏ file zip, ví dụ bỏ các file function không cần. |
-| `FUNCTION_ARTIFACT_UNAVAILABLE` | 503 | Kho lưu code của function không trả lời lúc tải lên hay lúc deploy. | Thử lại sau vài phút. |
+| `FUNCTION_ARTIFACT_UNAVAILABLE` | 503 | Kho lưu code của function không trả lời lúc tải lên hay lúc deploy, hoặc zip của phiên bản mà phiên bản mới được làm từ đó bị mất hay không còn khớp với bản đã tải lên. | Thử lại sau vài phút. Nếu nguyên nhân là zip của một phiên bản trước, hãy tải zip lên lại. |
 | `FUNCTION_SECRET_NOT_FOUND` | 404 hoặc 422 | `404`: tài khoản không có secret tên đó. `422`: một phiên bản trỏ tới secret, hoặc phiên bản secret, không tồn tại. | Tạo secret đó, hoặc tải lên phiên bản trỏ tới một secret còn tồn tại. |
 | `FUNCTION_SECRET_EXISTS` | 409 | Bạn đã có secret trùng tên. | Chọn tên khác, hoặc đặt **Giá trị mới** cho secret đó. |
 | `FUNCTION_SECRET_IN_USE` | 409 | Một function đang chạy hoặc đang deploy đọc secret này. Trường `title` nêu các function đó. | Deploy các phiên bản không đọc secret này cho những function đó, rồi xoá. |
