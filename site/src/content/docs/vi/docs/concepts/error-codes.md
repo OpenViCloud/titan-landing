@@ -123,6 +123,7 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất, phiên bản đang chạy và phiên bản đang deploy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 20 function. | Xoá một function không còn cần. |
+| `FUNCTION_INSTANCE_QUOTA_EXCEEDED` | 422 | Deploy phiên bản này làm các function của bạn giữ chạy quá 10 instance cùng lúc (`minInstances` của phiên bản đang chạy hay đang deploy của mỗi function, với phiên bản này thay phiên bản đang chạy của function đó). `title` nêu tổng. | Deploy một phiên bản giữ ít instance hơn, hoặc của function khác trước. |
 | `FUNCTION_RUNTIME_NOT_USABLE` | 422 | Runtime không tồn tại, không còn nhận phiên bản mới, hoặc chưa sẵn sàng ở nơi function chạy. | Chọn runtime trong danh sách, hoặc thử deploy lại sau. |
 | `FUNCTION_CODE_INVALID` | 422 | File zip bị từ chối: không đọc được, có link, có đường dẫn ra ngoài zip hay trùng nhau, giải nén quá 250 MiB hay 20.000 file, thiếu file của handler, hoặc `bootstrap` của Go không phải file chạy Linux x86-64. Trường `title` nói lý do. | Sửa file zip rồi tải lên lại. |
 | `FUNCTION_CODE_TOO_LARGE` | 413 | File zip lớn hơn 50 MiB. | Thu nhỏ file zip, ví dụ bỏ các file function không cần. |

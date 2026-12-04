@@ -57,6 +57,7 @@ Các giới hạn này giống nhau cho mọi tài khoản. OpenViCloud không �
 |----------|----------|-----------------|
 | Phiên SSH và console mở cùng lúc | 5 mỗi tài khoản | `VM_SESSION_LIMIT_REACHED` |
 | Function | 20 mỗi tài khoản | `FUNCTION_QUOTA_EXCEEDED` |
+| Instance giữ chạy của mọi function cộng lại | 10 mỗi tài khoản | `FUNCTION_INSTANCE_QUOTA_EXCEEDED` |
 | Function secret | 50 mỗi tài khoản | `FUNCTION_SECRET_QUOTA_EXCEEDED` |
 
 Một function được tính từ lúc tạo tới khi xoá xong.
