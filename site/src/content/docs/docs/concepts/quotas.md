@@ -1,6 +1,6 @@
 ---
 title: Account quotas
-description: The maximum number of VMs, networks, volumes, snapshots, firewall rules, SSH keys, load balancers, IPv6 networks, sessions, functions and function secrets an OpenViCloud account can use.
+description: The maximum number of VMs, networks, volumes, snapshots, firewall rules, SSH keys, load balancers, IPv6 networks, sessions, functions, function instances kept running and function secrets an OpenViCloud account can use.
 ---
 
 Each OpenViCloud account has nine quotas. When you have used up a quota, OpenViCloud refuses to create more and returns the matching error code.
@@ -57,6 +57,7 @@ These limits are the same for every account. OpenViCloud does not change them pe
 |----------|----------|-----------------|
 | SSH and console sessions open at the same time | 5 per account | `VM_SESSION_LIMIT_REACHED` |
 | Functions | 20 per account | `FUNCTION_QUOTA_EXCEEDED` |
+| Instances kept running by all functions together | 10 per account | `FUNCTION_INSTANCE_QUOTA_EXCEEDED` |
 | Function secrets | 50 per account | `FUNCTION_SECRET_QUOTA_EXCEEDED` |
 
 A function counts from when it is created until its deletion is finished.
