@@ -1,6 +1,6 @@
 ---
 title: Giới hạn tài khoản
-description: Số VM, network, volume, snapshot, firewall rule, SSH key, load balancer, network có IPv6 công khai, phiên, function và function secret tối đa mà một tài khoản OpenViCloud được dùng.
+description: Số VM, network, volume, snapshot, firewall rule, SSH key, load balancer, network có IPv6 công khai, phiên, function, instance function giữ chạy và function secret tối đa mà một tài khoản OpenViCloud được dùng.
 ---
 
 Mỗi tài khoản OpenViCloud có chín giới hạn. Khi bạn đã dùng hết một giới hạn, OpenViCloud từ chối tạo thêm và trả về mã lỗi tương ứng.

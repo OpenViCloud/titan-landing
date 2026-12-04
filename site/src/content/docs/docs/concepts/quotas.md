@@ -1,6 +1,6 @@
 ---
 title: Account quotas
-description: The maximum number of VMs, networks, volumes, snapshots, firewall rules, SSH keys, load balancers, IPv6 networks, sessions, functions and function secrets an OpenViCloud account can use.
+description: The maximum number of VMs, networks, volumes, snapshots, firewall rules, SSH keys, load balancers, IPv6 networks, sessions, functions, function instances kept running and function secrets an OpenViCloud account can use.
 ---
 
 Each OpenViCloud account has nine quotas. When you have used up a quota, OpenViCloud refuses to create more and returns the matching error code.
