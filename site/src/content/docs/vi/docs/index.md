@@ -26,6 +26,7 @@ OpenViCloud cho bạn tạo máy chủ ảo (VM), network riêng và volume, tí
 - [Hoá đơn và trả từ ví](/vi/docs/guides/billing/)
 - [Tài khoản của bạn](/vi/docs/guides/account/)
 - [Công cụ dòng lệnh](/vi/docs/guides/cli/)
+- [Dùng API](/vi/docs/guides/api/)
 
 ## Khái niệm
 
