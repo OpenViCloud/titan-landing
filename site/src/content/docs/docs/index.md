@@ -26,6 +26,7 @@ Read the [known limitations](/docs/known-limitations/) before you start.
 - [Invoices and paying from the wallet](/docs/guides/billing/)
 - [Your account](/docs/guides/account/)
 - [Command-line tool](/docs/guides/cli/)
+- [Use the API](/docs/guides/api/)
 
 ## Concepts
 

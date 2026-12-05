@@ -38,6 +38,8 @@ Gọi thẳng API thì gửi token làm bearer token:
 curl -H "Authorization: Bearer $OPENVICLOUD_TOKEN" https://api.openvicloud.com/v1/tenant/vms
 ```
 
+[Dùng API](/vi/docs/guides/api/) đi từng bước tạo, chờ và xoá một VM theo cách này.
+
 Request mang token bị từ chối với HTTP `401` khi token đã bị xoá, đã hết hạn, hoặc gõ sai. Nếu tài khoản bị suspend hoặc còn chờ duyệt, token chỉ đọc được, không thay đổi được gì — y như khi đăng nhập trình duyệt.
 
 ## Xoá token

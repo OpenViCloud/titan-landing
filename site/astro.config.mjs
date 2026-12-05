@@ -36,6 +36,7 @@ export default defineConfig({
             { label: 'Volume', slug: 'docs/guides/volume' },
             { label: 'SSH keys', translations: { vi: 'SSH key' }, slug: 'docs/guides/ssh-keys' },
             { label: 'API tokens', translations: { vi: 'Token API' }, slug: 'docs/guides/api-tokens' },
+            { label: 'Use the API', translations: { vi: 'Dùng API' }, slug: 'docs/guides/api' },
             { label: 'Public IPv6', translations: { vi: 'IPv6 công khai' }, slug: 'docs/guides/public-ipv6' },
             { label: 'Load balancer', slug: 'docs/guides/load-balancer' },
             { label: 'Firewall', translations: { vi: 'Firewall rule' }, slug: 'docs/guides/firewall' },
