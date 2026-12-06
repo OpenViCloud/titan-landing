@@ -25,7 +25,7 @@ Tài khoản tạo từ trước khi có tính năng này cũng nhận một net
 6. Đánh dấu **Bật IPv6 công khai** nếu bạn muốn VM trên network này có địa chỉ IPv6 công khai. Traffic từ Internet bị chặn cho tới khi bạn thêm [rule firewall](/vi/docs/guides/firewall/) — đọc [IPv6 công khai](/vi/docs/guides/public-ipv6/) trước khi đánh dấu.
 7. Bấm **Tạo mạng**.
 
-Network mới hiện trong bảng với trạng thái **Creating**. Bảng poll lại mỗi 5 giây khi còn dòng nào đang thay đổi, rồi dừng. Hết **Creating**, network có thể hiện **Pending** một lúc trong khi hạ tầng hoàn tất việc dựng nó. Khi trạng thái thành **Created**, bạn tạo được VM và firewall rule trên network đó. Nếu tạo không thành, dòng đó hiện **Failed**, **Errored**, **Unavailable**, **Unknown** hoặc **Not found**.
+Network mới hiện trong bảng với trạng thái **Creating**. Bảng poll lại mỗi 5 giây khi còn dòng nào đang thay đổi, rồi dừng. Hết **Creating**, network có thể hiện **Pending** hoặc **Unknown** một lúc trong khi hạ tầng hoàn tất việc dựng nó; bảng không poll vì **Unknown**, nên tải lại trang để thấy trạng thái kế. Khi trạng thái thành **Created**, bạn tạo được VM và firewall rule trên network đó. Nếu tạo không thành, dòng đó hiện **Failed**, **Errored**, **Unavailable**, **Unknown** hoặc **Not found**.
 
 ## Tên network
 

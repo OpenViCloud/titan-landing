@@ -16,9 +16,8 @@ Mỗi VM cần một [network](/vi/docs/guides/network/) ở cùng cluster. Netw
 3. Xem cluster và network. Bạn chỉ có một cluster thì cluster đó đã được chọn sẵn; cluster đó có đúng một network dùng được thì network cũng được chọn sẵn. Muốn chọn khác, bấm **Đổi** cạnh chúng: ô **Cluster** và **Mạng** mở ra. Hai ô này cũng tự hiện khi còn phải chọn cluster hay network. Ô **Mạng** chỉ hiện network dùng được của cluster đã chọn.
 4. Chọn **Template**, tức hệ điều hành. Danh sách chỉ hiện template đã có ở cluster đó; chỉ có một thì nó đã được chọn sẵn. Có template của từ hai hệ điều hành trở lên thì chọn hệ điều hành ở bên trái, rồi template ở bên phải. Có trên sáu template thì gõ vào **Tìm template** để tìm theo tên hay mô tả.
 5. Chọn **Cấu hình**. Mỗi hàng ghi tên, vCPU, RAM và giá theo giờ của cấu hình đó: Small (1 vCPU, 2 GB RAM), Medium (2 vCPU, 4 GB), Large (4 vCPU, 8 GB) hoặc Extra Large (8 vCPU, 16 GB). Không cấu hình nào được chọn sẵn. Cuối form ghi template, cấu hình và giá theo giờ bạn đã chọn.
-6. Ở mục **Truy cập (không bắt buộc)**, chọn cách bạn sẽ đăng nhập. Không ô nào ở đây là bắt buộc: không có SSH key thì bạn đăng nhập trên [console](#mở-console-của-vm) của VM bằng mật khẩu console, hoặc thêm key sau ở trang của VM ([thêm SSH key vào VM đang chạy](#thêm-ssh-key-vào-vm-đang-chạy)).
+6. Ở mục **Truy cập (không bắt buộc)**, bạn có thể thêm SSH key. Không ô nào ở đây là bắt buộc: không có SSH key thì bạn vẫn dùng được [console](#mở-console-của-vm) của VM, hoặc thêm key sau ở trang của VM ([thêm SSH key vào VM đang chạy](#thêm-ssh-key-vào-vm-đang-chạy)).
    - Bấm nút dưới **SSH key** (ghi *Chưa chọn key nào* tới khi bạn chọn), rồi đánh dấu key muốn thêm vào VM này. Xem [SSH key và đăng nhập](/vi/docs/guides/ssh-keys/) để thêm key trước. Key đã chọn được thêm cho user `ubuntu`.
-   - Điền **Mật khẩu console**: 12 đến 72 ký tự, để đăng nhập user `ubuntu` trên console của VM. OpenViCloud chỉ giữ hash của nó, nên không xem lại được. VM tạo không có mật khẩu này thì không có mật khẩu console, và không đặt thêm sau được.
 7. Bấm **Nâng cao** để đổi thời gian dừng hay thêm cloud-init user data. Mục này đóng sẵn; đóng lại thì chữ đã gõ vẫn giữ.
    - **Thời gian dừng (giây)**: thời gian tối đa hệ thống chờ hệ điều hành của VM tự tắt trước khi ngắt nguồn ([Tắt](#stop-start-và-resume)). Từ 30 đến 1800 giây, mặc định 120. VM cần thời gian để tắt êm, như database, nên đặt dài hơn.
    - **Cloud-init user data**: một tài liệu cloud-init, ví dụ `#cloud-config`, chạy lúc VM khởi động lần đầu. Tối đa 32768 byte.
@@ -26,12 +25,11 @@ Mỗi VM cần một [network](/vi/docs/guides/network/) ở cùng cluster. Netw
 
 Hãy chọn cluster, mạng, template và cấu hình. Khi bạn bấm **Tạo VM**, portal kiểm tên, rồi phần còn lại theo thứ tự dưới đây, chỉ báo lỗi đầu tiên tìm thấy, và không gửi gì. Lỗi ở thời gian dừng hay cloud-init user data làm mục **Nâng cao** tự mở, để bạn thấy lỗi:
 
-- Mật khẩu console ngắn hơn 12 hay dài hơn 72 ký tự: "Mật khẩu console phải từ 12 đến 72 ký tự."
 - Thời gian dừng không phải số giây nguyên từ 30 đến 1800: "Thời gian dừng phải là số giây nguyên, từ 30 đến 1800."
 - Cloud-init user data dài hơn 32768 byte: "Cloud-init user data dài *n* byte, vượt giới hạn 32768."
 - **Cluster**, **Mạng**, **Template** hay **Cấu hình** còn trống: "Chọn cluster, mạng, template và cấu hình."
 
-VM mới hiện trong danh sách với trạng thái **Creating**. Khi VM chạy, trạng thái chuyển sang **Running** hoặc **Ready**, và ô **IPv4 riêng** hiện địa chỉ của VM trong network. Cột **IPv6 công khai** hiện địa chỉ của VM nếu network của nó có IPv6 công khai, hoặc "—" nếu không; ở trang riêng của VM, ô này hiện "Chưa bật" thay vì "—" khi network không có IPv6 công khai. Nếu tạo không thành, trạng thái là **Failed** kèm một dòng giải thích.
+VM mới hiện trong danh sách với trạng thái **Creating**. Khi VM chạy, trạng thái chuyển sang **Running** hoặc **Ready**, và ô **IPv4 riêng** hiện địa chỉ của VM trong network. Cột **IPv6 công khai** hiện địa chỉ của VM nếu network của nó có IPv6 công khai, hoặc "—" nếu không; ở trang riêng của VM, ô này hiện "Chưa bật" thay vì "—" khi network không có IPv6 công khai. Nếu tạo không thành, một dòng giải thích lý do: trạng thái là **Failed** khi chưa có VM nào được dựng trên cluster, còn nếu không thì là trạng thái của VM ở đó, hoặc **Unknown** tới khi đọc được.
 
 ## Khi tạo VM bị từ chối
 
@@ -52,7 +50,7 @@ VM bạn đã bấm xoá thì không còn tính vào giới hạn số VM.
 
 ## Đăng nhập vào VM
 
-Xem [SSH key và đăng nhập](/vi/docs/guides/ssh-keys/) — thêm một key, chọn nó khi tạo VM hoặc thêm sau đó, rồi dùng CLI hoặc kết nối SSH trực tiếp. Để vào VM mà không cần SSH, mở [console](#mở-console-của-vm) của nó.
+Xem [SSH key và đăng nhập](/vi/docs/guides/ssh-keys/) — thêm một key, chọn nó khi tạo VM hoặc thêm sau đó, rồi dùng CLI hoặc kết nối SSH trực tiếp. Ở trang của VM, tab **Tổng quan** có ô **Kết nối** với cả hai câu lệnh, `openvicloud vm ssh <tên VM>` và, khi VM đã có địa chỉ IPv6 công khai, `ssh ubuntu@<địa chỉ đó>`, mỗi câu một nút **Sao chép**. Để vào VM mà không cần SSH, mở [console](#mở-console-của-vm) của nó.
 
 ## Thêm SSH key vào VM đang chạy
 
@@ -65,12 +63,12 @@ Portal hiện **Đang thêm…**, rồi **Đang thêm key vào VM…** trong lú
 
 ## Mở console của VM
 
-Bấm **Quản lý** trên hàng của VM, rồi mở tab **Console**. Tab này hiện console serial của VM: một console dạng chữ với các dòng khởi động của VM và lời nhắc đăng nhập. Dùng nó khi không vào được VM bằng SSH, ví dụ sau khi cấu hình network hay SSH của VM bị sai.
+Bấm **Quản lý** trên hàng của VM, rồi mở tab **Console**. Tab này mở một shell trong VM, ngay trên trình duyệt, bằng user `ubuntu` (dùng được `sudo`). Nó không hỏi mật khẩu và không cần SSH key, firewall rule hay địa chỉ công khai: nó đi qua guest agent chạy bên trong VM. Dùng nó khi không vào được VM bằng SSH, ví dụ sau khi cấu hình network hay SSH của VM bị sai. Ai dùng được tài khoản của bạn, kể cả bằng một [API token](/vi/docs/guides/api-tokens/) của nó, đều mở được.
 
 - Tab không tự kết nối: hãy bấm **Kết nối**. Mỗi phiên console tính vào 5 phiên SSH hoặc console mà tài khoản của bạn được mở cùng lúc.
-- Đăng nhập bằng user `ubuntu` và mật khẩu console đặt lúc tạo VM: ô **Mật khẩu console** của hộp thoại **Tạo VM**, `--console-password-stdin` của [CLI](/vi/docs/guides/cli/), `console_password` trong [Terraform](/vi/docs/guides/terraform/), hay `consolePassword` của API. VM tạo không có mật khẩu này thì không đăng nhập bằng mật khẩu ở đây được.
-- Console chỉ mở được khi VM ở trạng thái Running hoặc Ready và không có lệnh tắt, xoá hay snapshot nào đang chờ. Mỗi VM chỉ có một console tại một thời điểm: phiên thứ hai bị từ chối với câu "VM này đang có một phiên console khác. Đóng phiên đó rồi kết nối lại."
-- **Ngắt kết nối**, hoặc rời tab, sẽ kết thúc phiên. Phiên không có hoạt động trong 30 phút sẽ bị đóng. Khi phiên kết thúc trong lúc bạn vẫn ở tab, tab giữ lại những gì đã hiện, và có nút **Kết nối lại** khi VM đang chạy.
+- Console chỉ mở được khi VM ở trạng thái Running hoặc Ready và không có lệnh tắt, xoá hay snapshot nào đang chờ.
+- Ngay sau khi VM khởi động, bạn có thể gặp câu "VM còn đang khởi động, hoặc guest agent trong VM không chạy. Hãy thử lại sau một phút." trong vài phút. VM có hệ điều hành không khởi động được, hay guest agent đã tắt, thì cứ trả câu này: console không vào được nó, và không hiện các dòng khởi động của nó. Console cũng cần có user `ubuntu` trong VM.
+- Gõ `exit` để kết thúc shell. **Ngắt kết nối**, hoặc rời tab, cũng kết thúc phiên, cùng shell và lệnh đang chạy trong đó; lệnh bạn để chạy nền thì vẫn chạy. Phiên không có hoạt động trong 30 phút sẽ bị đóng. Khi phiên kết thúc trong lúc bạn vẫn ở tab, tab giữ lại những gì đã hiện, và có nút **Kết nối lại** khi VM đang chạy.
 
 ## Stop, Start và Resume
 

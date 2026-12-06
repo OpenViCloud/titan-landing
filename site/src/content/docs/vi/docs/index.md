@@ -3,7 +3,7 @@ title: Tài liệu OpenViCloud
 description: Hướng dẫn dùng OpenViCloud — máy chủ ảo, network, volume, IPv6 công khai, load balancer, ví và hoá đơn.
 ---
 
-OpenViCloud cho bạn tạo máy chủ ảo (VM), network riêng và volume, tính tiền theo giờ. Mọi thao tác làm trong portal sau khi đăng nhập. [Công cụ dòng lệnh](/vi/docs/guides/cli/) cũng tạo và quản lý VM và SSH key, và đưa bạn vào VM qua SSH.
+OpenViCloud cho bạn tạo máy chủ ảo (VM), network riêng và volume, tính tiền theo giờ. Mọi thao tác làm được trong portal sau khi đăng nhập. Bạn cũng làm được từ máy của mình: bằng [công cụ dòng lệnh](/vi/docs/guides/cli/), công cụ tạo và quản lý VM và SSH key và đưa bạn vào VM qua SSH, bằng [Terraform](/vi/docs/guides/terraform/), hoặc bằng [API](/vi/docs/guides/api/).
 
 Đọc [giới hạn hiện tại](/vi/docs/known-limitations/) trước khi bắt đầu.
 

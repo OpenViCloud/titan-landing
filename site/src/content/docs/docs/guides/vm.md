@@ -16,9 +16,8 @@ Each VM needs a [network](/docs/guides/network/) in the same cluster. That netwo
 3. Check the cluster and network. If you have one cluster, it is already chosen; if that cluster has exactly one usable network, that network is chosen too. To pick another, click **Change** next to them: the **Cluster** and **Network** fields open. They also show by themselves while a cluster or network still has to be chosen. The **Network** field only shows usable networks in the chosen cluster.
 4. Choose a **Template**, which is the operating system. The list only shows templates available in that cluster; if it has only one, it is already chosen. With templates of two or more operating systems, pick the operating system on the left, then the template on the right. With more than six templates, type in **Search templates** to find one by name or description.
 5. Choose a **Size**. Each row shows the size's name, vCPU, RAM and price per hour: Small (1 vCPU, 2 GB RAM), Medium (2 vCPU, 4 GB), Large (4 vCPU, 8 GB) or Extra Large (8 vCPU, 16 GB). No size is chosen for you. The bottom of the form shows the template, size and price per hour you picked.
-6. Under **Access (optional)**, choose how you will log in. Nothing here is required: without an SSH key, you log in on the VM's [console](#open-the-vms-console) with a console password, or add a key later on the VM's page ([add an SSH key to a running VM](#add-an-ssh-key-to-a-running-vm)).
+6. Under **Access (optional)**, you can add SSH keys. Nothing here is required: without an SSH key, you can still use the VM's [console](#open-the-vms-console), or add a key later on the VM's page ([add an SSH key to a running VM](#add-an-ssh-key-to-a-running-vm)).
    - Click the button under **SSH keys** (it reads *None picked* until you pick one), then tick the keys to add to this VM. See [SSH keys and logging in](/docs/guides/ssh-keys/) to add one first. Picked keys are added for the user `ubuntu`.
-   - Fill in **Console password**: 12 to 72 characters, to log in as `ubuntu` on the VM's console. OpenViCloud keeps only a hash of it, so it cannot be shown again. A VM created without one has no console password, and none can be set later.
 7. Click **Advanced** to change the stop timeout or add cloud-init user data. It is closed at first; what you type stays when you close it again.
    - **Stop timeout (seconds)**: how long a stop waits for the VM's operating system to shut down before its power is cut ([Stop](#stop-start-and-resume)). 30 to 1800 seconds, default 120. Give a VM that needs time to shut down cleanly, such as a database, a longer one.
    - **Cloud-init user data**: a cloud-init document, such as `#cloud-config`, run on the VM's first boot. Up to 32768 bytes.
@@ -26,12 +25,11 @@ Each VM needs a [network](/docs/guides/network/) in the same cluster. That netwo
 
 Choose a cluster, network, template and size. When you click **Create VM**, the portal checks the name, then the rest in this order, shows only the first problem it finds, and sends nothing. A problem with the stop timeout or the cloud-init user data opens **Advanced**, so you see it:
 
-- A console password shorter than 12 or longer than 72 characters: "The console password must be 12 to 72 characters."
 - A stop timeout that is not a whole number of seconds from 30 to 1800: "The stop timeout must be a whole number of seconds from 30 to 1800."
 - Cloud-init user data over 32768 bytes: "Cloud-init user data is *n* bytes; the limit is 32768."
 - **Cluster**, **Network**, **Template** or **Size** still empty: "Choose a cluster, network, template and size."
 
-The new VM appears in the list with the state **Creating**. When the VM runs, the state changes to **Running** or **Ready**, and the **Private IPv4** field shows the VM's address in the network. The **Public IPv6** column shows the VM's address if its network has public IPv6, or "—" otherwise; on the VM's own page this field shows "Not enabled" instead when the network has no public IPv6. If creation fails, the state is **Failed** with a line explaining why.
+The new VM appears in the list with the state **Creating**. When the VM runs, the state changes to **Running** or **Ready**, and the **Private IPv4** field shows the VM's address in the network. The **Public IPv6** column shows the VM's address if its network has public IPv6, or "—" otherwise; on the VM's own page this field shows "Not enabled" instead when the network has no public IPv6. If creation fails, a line explains why: the state is **Failed** when no VM was made on the cluster, and otherwise the state of the VM there, or **Unknown** until it can be read.
 
 ## When creating a VM is refused
 
@@ -52,7 +50,7 @@ A VM you have clicked delete on no longer counts toward the VM limit.
 
 ## Log in to a VM
 
-See [SSH keys and logging in](/docs/guides/ssh-keys/) — add a key, pick it when you create a VM or add it afterwards, then use the CLI or a direct SSH connection. To reach the VM without SSH, open its [console](#open-the-vms-console).
+See [SSH keys and logging in](/docs/guides/ssh-keys/) — add a key, pick it when you create a VM or add it afterwards, then use the CLI or a direct SSH connection. On the VM's page, the **Overview** tab has a **Connect** panel with both commands, `openvicloud vm ssh <VM name>` and, once the VM has a public IPv6 address, `ssh ubuntu@<that address>`, each with a **Copy** button. To reach the VM without SSH, open its [console](#open-the-vms-console).
 
 ## Add an SSH key to a running VM
 
@@ -65,12 +63,12 @@ The portal shows **Adding…**, then **Adding the key to the VM…** while it wa
 
 ## Open the VM's console
 
-Click **Manage** on the VM's row, then open the **Console** tab. It shows the VM's serial console: a text console with the VM's boot messages and a login prompt. Use it when you cannot reach the VM over SSH, for example after a mistake in its network or SSH settings.
+Click **Manage** on the VM's row, then open the **Console** tab. It opens a shell in the VM, in your browser, as the user `ubuntu`, who can use `sudo`. It asks for no password and needs no SSH key, firewall rule or public address: it goes through the guest agent that runs inside the VM. Use it when you cannot reach the VM over SSH, for example after a mistake in its network or SSH settings. Anyone who can use your account, including with one of its [API tokens](/docs/guides/api-tokens/), can open it.
 
 - The tab does not connect by itself: click **Connect**. Each console session counts toward the 5 SSH or console sessions your account can have open at once.
-- Log in as `ubuntu` with the console password set when the VM was created: **Console password** in the **Create VM** dialog, `--console-password-stdin` of the [CLI](/docs/guides/cli/), `console_password` in [Terraform](/docs/guides/terraform/), or `consolePassword` in the API. A VM created without one cannot be logged in to here with a password.
-- The console opens only while the VM is Running or Ready, with no stop, delete or snapshot waiting. A VM has one console at a time: a second one is refused with "Another console session is open on this VM. Close it, then connect again."
-- **Disconnect**, or leaving the tab, ends the session. A session with no activity for 30 minutes is closed. When a session ends while you stay on the tab, the tab keeps what it showed, and offers **Reconnect** while the VM runs.
+- The console opens only while the VM is Running or Ready, with no stop, delete or snapshot waiting.
+- Right after the VM starts, you may see "The VM is still starting, or its guest agent is not running. Try again in a minute." for a few minutes. A VM whose operating system does not boot, or whose guest agent is stopped, keeps answering this: the console cannot reach it, and does not show its boot messages. The console also needs the user `ubuntu` in the VM.
+- Type `exit` to end the shell. **Disconnect**, or leaving the tab, ends the session too, with the shell and the command running in it; commands you left running in the background keep running. A session with no activity for 30 minutes is closed. When a session ends while you stay on the tab, the tab keeps what it showed, and offers **Reconnect** while the VM runs.
 
 ## Stop, Start and Resume
 

@@ -25,7 +25,7 @@ Accounts created before this existed also received a `default` network, unless t
 6. Tick **Enable public IPv6** if you want VMs on this network to have a public IPv6 address. Traffic from the Internet is blocked until you add a [firewall rule](/docs/guides/firewall/) — see [public IPv6](/docs/guides/public-ipv6/) before you tick it.
 7. Click **Create Network**.
 
-The new network appears in the table with the state **Creating**. The table polls every 5 seconds while a row is still changing, then stops. When **Creating** ends, the network may show **Pending** for a while as the infrastructure finishes setting it up. When the state becomes **Created**, you can create VMs and firewall rules on that network. If creation fails, the row shows **Failed**, **Errored**, **Unavailable**, **Unknown** or **Not found**.
+The new network appears in the table with the state **Creating**. The table polls every 5 seconds while a row is still changing, then stops. When **Creating** ends, the network may show **Pending** or **Unknown** for a while as the infrastructure finishes setting it up; the table does not poll for **Unknown**, so reload the page to see what follows it. When the state becomes **Created**, you can create VMs and firewall rules on that network. If creation fails, the row shows **Failed**, **Errored**, **Unavailable**, **Unknown** or **Not found**.
 
 ## Network names
 
