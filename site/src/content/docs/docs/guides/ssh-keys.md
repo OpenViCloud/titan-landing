@@ -61,4 +61,4 @@ ssh ubuntu@<the VM's Public IPv6 address>
 
 This only works for a VM on a network with public IPv6 enabled (see [public IPv6](/docs/guides/public-ipv6/)), and only once the network lets TCP port 22 in: a new network blocks inbound traffic, so add an Ingress TCP 22 [firewall rule](/docs/guides/firewall/) first — from `::/0`, or only from your own IPv6 range.
 
-The portal itself has no button to open an SSH session. Its **Console** tab opens the VM's serial console instead — see [the VM console](/docs/guides/vm/#open-the-vms-console).
+The VM's page in the portal shows both commands in its **Connect** panel, ready to copy. The portal does not run SSH itself; its **Console** tab opens a shell in the VM without SSH — see [the VM console](/docs/guides/vm/#open-the-vms-console).

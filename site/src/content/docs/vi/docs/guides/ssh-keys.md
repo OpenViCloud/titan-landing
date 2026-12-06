@@ -61,4 +61,4 @@ ssh ubuntu@<địa chỉ Public IPv6 của VM>
 
 Cách này chỉ dùng được với VM trên network có bật IPv6 công khai (xem [IPv6 công khai](/vi/docs/guides/public-ipv6/)), và chỉ khi network cho cổng TCP 22 đi vào: network mới chặn chiều vào, nên hãy thêm [rule firewall](/vi/docs/guides/firewall/) Ingress TCP 22 trước — từ `::/0`, hoặc chỉ từ dải IPv6 của bạn.
 
-Bản thân portal không có nút mở phiên SSH. Tab **Console** của nó mở console serial của VM — xem [console của VM](/vi/docs/guides/vm/#mở-console-của-vm).
+Trang của VM trong portal hiện cả hai câu lệnh ở ô **Kết nối**, sẵn để sao chép. Portal không tự chạy SSH; tab **Console** của nó mở một shell trong VM mà không cần SSH — xem [console của VM](/vi/docs/guides/vm/#mở-console-của-vm).

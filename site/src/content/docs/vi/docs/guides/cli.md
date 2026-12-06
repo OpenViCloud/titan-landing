@@ -185,7 +185,7 @@ Bắt buộc có `--cluster`, `--network`, `--template` và `--size`. Network ph
 openvicloud vm create web-1 --cluster <cluster> --network <network> --template Ubuntu-22.04-Standard --size <size> --ssh-key laptop --user-data cloud-init.yaml
 ```
 
-`--console-password-stdin` đọc mật khẩu console (12 đến 72 ký tự) từ standard input, để đăng nhập user `ubuntu` trên [console](/vi/docs/guides/vm/#mở-console-của-vm) của VM. CLI không bao giờ nhận mật khẩu trên dòng lệnh, nơi người dùng khác của máy và lịch sử shell nhìn thấy nó. Toàn bộ standard input là mật khẩu, bỏ một dấu xuống dòng ở cuối; input rỗng thì bị từ chối và không tạo gì:
+`--console-password-stdin` sắp bỏ: [console](/vi/docs/guides/vm/#mở-console-của-vm) trên portal không hỏi mật khẩu. Cờ này vẫn đọc một mật khẩu (12 đến 72 ký tự) từ standard input và đặt nó cho user `ubuntu` trong VM mới. CLI không bao giờ nhận mật khẩu trên dòng lệnh, nơi người dùng khác của máy và lịch sử shell nhìn thấy nó. Toàn bộ standard input là mật khẩu, bỏ một dấu xuống dòng ở cuối; input rỗng thì bị từ chối và không tạo gì:
 
 ```bash
 openvicloud vm create web-1 --cluster <cluster> --network <network> --template Ubuntu-22.04-Standard --size <size> --console-password-stdin < console-password.txt

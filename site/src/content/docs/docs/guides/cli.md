@@ -185,7 +185,7 @@ openvicloud vm create web-1 --cluster <cluster> --network <network> --template U
 openvicloud vm create web-1 --cluster <cluster> --network <network> --template Ubuntu-22.04-Standard --size <size> --ssh-key laptop --user-data cloud-init.yaml
 ```
 
-`--console-password-stdin` reads a console password (12 to 72 characters) from standard input, to log in as `ubuntu` on the VM's [console](/docs/guides/vm/#open-the-vms-console). The CLI never takes the password on the command line, where other users of the machine and the shell history would see it. Everything on standard input is the password, less one line end at its end; empty input is refused and nothing is created:
+`--console-password-stdin` is deprecated: the portal's [console](/docs/guides/vm/#open-the-vms-console) asks for no password. The flag still reads a password (12 to 72 characters) from standard input and sets it for the user `ubuntu` in the new VM. The CLI never takes the password on the command line, where other users of the machine and the shell history would see it. Everything on standard input is the password, less one line end at its end; empty input is refused and nothing is created:
 
 ```bash
 openvicloud vm create web-1 --cluster <cluster> --network <network> --template Ubuntu-22.04-Standard --size <size> --console-password-stdin < console-password.txt
