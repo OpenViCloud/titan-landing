@@ -89,9 +89,10 @@ Trên trang của VM, tab **Tổng quan** có mục **Thời gian dừng**. Gõ 
 
 Xoá không chờ hệ điều hành: VM bị ngắt nguồn rồi bị xoá. Xoá VM thì xoá luôn mọi snapshot của VM đó. Volume đang gắn vào VM được gỡ ra và giữ lại; volume vẫn tính tiền cho tới khi xoá xong ([volume](/vi/docs/guides/volume/)), trừ volume khôi phục từ backup, vẫn miễn phí.
 
-Bạn chưa xoá được VM trong ba trường hợp:
+Bạn chưa xoá được VM trong bốn trường hợp:
 
 - VM còn đang được tạo. Nút **Xoá** bị tắt khi VM đang **Creating**; chờ VM rời **Creating** rồi hãy xoá.
+- VM đang **Starting** hoặc **Stopping**. Nút vẫn bấm được, nhưng yêu cầu bị từ chối (mã `VM_INVALID_STATUS`). Chờ bật hoặc tắt xong rồi hãy xoá.
 - Một snapshot của VM đang được tạo hoặc đang quay về. VM hiện **Snapshotting** và nút **Xoá** bị tắt. Chờ snapshot xong rồi xoá lại.
 - Một load balancer đang gửi traffic tới VM này: "Chưa xoá được: một load balancer đang gửi traffic tới máy ảo này — gỡ nó khỏi load balancer trước" (mã `VM_IS_LOAD_BALANCER_BACKEND`). Xem [load balancer](/vi/docs/guides/load-balancer/).
 

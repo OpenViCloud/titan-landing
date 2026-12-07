@@ -51,6 +51,11 @@ scripts/sync-portal-labels.sh <titan-cloud-console commit, tag or branch>   # po
 scripts/sync-spec.sh <titan-control-plane commit, tag or branch>             # api/SOURCE names the commit
 ```
 
+The API reference (`/api-reference/`, `/vi/api-reference/`) is written by hand in `site/src/api-reference/`: sentences,
+error codes and examples. Names, types and required fields are generated from `api/openapi-v1.json` into
+`shapes.json` there (`node site/scripts/api-shapes.mjs`, which `sync-spec.sh` runs), because the site's image is built
+from `site/` alone. `npm test` fails when the contract has an operation or a field the pages do not follow.
+
 A release runs `scripts/sync-portal-labels.sh --check <the titan-cloud-console commit it ships>`. It exits 1 when the
 portal's words changed since the copy, so the docs are checked again before the release.
 

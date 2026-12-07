@@ -219,3 +219,16 @@ test('the CLI page shows the one-line install the landing shows, on the producti
     assert.ok(codeLines(readFileSync(cliPage[lang], 'utf8')).includes(line), `${lang}: ${line}`);
   }
 });
+
+// titan-ops features/public-site/design.md#api-reference
+test('the landing header and the docs sidebar link to the API reference, which exists in both languages', () => {
+  assert.equal(copy.en.apiReference, '/api-reference/');
+  assert.equal(copy.vi.apiReference, '/vi/api-reference/');
+  assert.ok(landing.includes('href={t.apiReference}'));
+  const config = readFileSync(join(srcDir, '..', 'astro.config.mjs'), 'utf8');
+  // Starlight adds the locale to a link of the sidebar, so one entry serves both languages.
+  assert.ok(config.includes("link: '/api-reference/'"));
+  for (const page of ['api-reference/index.astro', 'vi/api-reference/index.astro']) {
+    assert.ok(statSync(join(srcDir, 'pages', page)).isFile(), page);
+  }
+});

@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'n
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const pages = ['index.html', 'vi/index.html', 'docs/index.html', 'vi/docs/index.html', '404.html'];
+const pages = ['index.html', 'vi/index.html', 'docs/index.html', 'vi/docs/index.html', 'api-reference/index.html', 'vi/api-reference/index.html', '404.html'];
 const required = [...pages, 'robots.txt', 'config.json', 'favicon.png', 'apple-touch-icon.png'];
 
 // Every page names the same icon (titan-ops features/public-site/design.md#brand-icon). The landing writes its head by

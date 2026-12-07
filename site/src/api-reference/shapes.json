@@ -1,0 +1,3994 @@
+{
+ "GET /v1/tenant/wallet": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "balance",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/wallet/statement": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "openingBalance",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "closingBalance",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "lines",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "lines[].at",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "lines[].type",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "lines[].amount",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "lines[].runningBalance",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/volumes/{volumeId}/snapshots": {
+  "params": [
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "volumeId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Deleting",
+      "Available",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "externalId",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/volumes/{volumeId}/snapshots": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "snapshotId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/volumes/{volumeId}/snapshots/{snapshotId}": {
+  "params": [
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "snapshotId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "POST /v1/tenant/volumes/{volumeId}/snapshots/{snapshotId}/restore": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "snapshotId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "newVolumeId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/volumes/{volumeId}/attach": {
+  "params": [
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "vmId",
+    "type": "uuid",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/volumes": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Attaching",
+      "Detaching",
+      "Deleting",
+      "Available",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "currentAttachedVmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "currentAttachedElsewhere",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "desiredAttachedVmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "volumeOfferingId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "sizeGb",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "restoredFromBackup",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/volumes": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "volumeOfferingId",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "clusterId",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "sizeGb",
+    "type": "integer",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "volumeId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/volumes/{volumeId}": {
+  "params": [
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "POST /v1/tenant/volumes/{volumeId}/detach": {
+  "params": [
+   {
+    "name": "volumeId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/vms/{vmId}/snapshots": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Reverting",
+      "Deleting",
+      "Available",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/vms/{vmId}/snapshots": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "snapshotId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/vms/{vmId}/snapshots/{snapshotId}": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "snapshotId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "POST /v1/tenant/vms/{vmId}/snapshots/{snapshotId}/revert": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "snapshotId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/vms/{vmId}/key-additions": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Adding",
+      "Added",
+      "Failed"
+     ]
+    },
+    {
+     "name": "sshKeyIds",
+     "type": "uuid[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "restartNeeded",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/vms/{vmId}/key-additions": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "sshKeyIds",
+    "type": "uuid[]",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "keyAdditionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/vms/{vmId}/key-additions/{keyAdditionId}": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "keyAdditionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Adding",
+      "Added",
+      "Failed"
+     ]
+    },
+    {
+     "name": "sshKeyIds",
+     "type": "uuid[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "restartNeeded",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/vms/{vmId}/console-tickets": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "ticket",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "204",
+  "response": null
+ },
+ "GET /v1/tenant/vms": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Starting",
+      "Stopping",
+      "Deleting",
+      "Snapshotting",
+      "Running",
+      "Ready",
+      "Stopped",
+      "Frozen",
+      "Error",
+      "Unknown",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "ipAddress",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "networkId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "vmOfferingId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "templateId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "diskSizeGb",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "userData",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "publicIpv6Address",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "stopTimeoutSeconds",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "restoredFromBackup",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/vms": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "networkId",
+    "type": "uuid",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "vmOfferingId",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "templateId",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "clusterId",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "diskSizeGb",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "userData",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "sshKeyIds",
+    "type": "uuid[]",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "consolePassword",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "stopTimeoutSeconds",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "vmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/vms/{vmId}": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Starting",
+      "Stopping",
+      "Deleting",
+      "Snapshotting",
+      "Running",
+      "Ready",
+      "Stopped",
+      "Frozen",
+      "Error",
+      "Unknown",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "ipAddress",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "networkId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "vmOfferingId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "templateId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "diskSizeGb",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "userData",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "publicIpv6Address",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "stopTimeoutSeconds",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "restoredFromBackup",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "PATCH /v1/tenant/vms/{vmId}": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "stopTimeoutSeconds",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   }
+  ],
+  "status": "204",
+  "response": null
+ },
+ "DELETE /v1/tenant/vms/{vmId}": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/vms/{vmId}/metrics": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "range",
+    "in": "query",
+    "type": "string",
+    "required": false
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "range",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "stepSeconds",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "points",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "points[].at",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "points[].cpuPercent",
+     "type": "number",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "points[].memoryUsedBytes",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "points[].memoryTotalBytes",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "points[].rootFsUsedBytes",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "points[].rootFsSizeBytes",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "points[].diskReadBytesPerSecond",
+     "type": "number",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "points[].diskWriteBytesPerSecond",
+     "type": "number",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/vms/{vmId}/start": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "POST /v1/tenant/vms/{vmId}/stop": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/topups": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "tenantId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "amount",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Pending",
+      "Confirmed",
+      "Failed"
+     ]
+    },
+    {
+     "name": "paymentRef",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "reason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "confirmedBy",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "confirmedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/topups": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "amount",
+    "type": "number",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "topUpId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "PendingApproval",
+      "Active",
+      "Suspended"
+     ]
+    },
+    {
+     "name": "maxVms",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "maxNetworks",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "debtCeiling",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "maxVolumes",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "maxPublicIpv6",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/members": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "keycloakUserId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "joinedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/ssh-keys": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "fingerprint",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/ssh-keys": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "publicKey",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/ssh-keys/{sshKeyId}": {
+  "params": [
+   {
+    "name": "sshKeyId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "204",
+  "response": null
+ },
+ "GET /v1/tenant/networks/{networkId}/firewall-rules": {
+  "params": [
+   {
+    "name": "networkId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "direction",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "protocol",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "startPort",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "endPort",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "cidr",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "externalId",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Deleting",
+      "enabled",
+      "disabled",
+      "logged",
+      "Unknown",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/networks/{networkId}/firewall-rules": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "networkId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "direction",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "protocol",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "startPort",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "endPort",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "cidr",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "ruleId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/networks": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "cidr",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "gateway",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "externalId",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Deleting",
+      "Pending",
+      "Created",
+      "Errored",
+      "Unavailable",
+      "Unknown",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "defaultIngressPolicy",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "defaultEgressPolicy",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "publicIpv6Subnet",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/networks": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "clusterId",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "cidr",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "defaultIngressPolicy",
+    "type": "integer",
+    "required": false,
+    "nullable": false,
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "defaultEgressPolicy",
+    "type": "integer",
+    "required": false,
+    "nullable": false,
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "enablePublicIpv6",
+    "type": "boolean",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "networkId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/networks/{networkId}/firewall-rules/{ruleId}": {
+  "params": [
+   {
+    "name": "networkId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "ruleId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "204",
+  "response": null
+ },
+ "GET /v1/tenant/networks/{networkId}": {
+  "params": [
+   {
+    "name": "networkId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "cidr",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "gateway",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "externalId",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Deleting",
+      "Pending",
+      "Created",
+      "Errored",
+      "Unavailable",
+      "Unknown",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "defaultIngressPolicy",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "defaultEgressPolicy",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "publicIpv6Subnet",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "PATCH /v1/tenant/networks/{networkId}": {
+  "params": [
+   {
+    "name": "networkId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "204",
+  "response": null
+ },
+ "DELETE /v1/tenant/networks/{networkId}": {
+  "params": [
+   {
+    "name": "networkId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/load-balancers": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "networkId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "vip",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners[].protocol",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners[].port",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners[].targetPort",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "backends",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "backends[].vmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Available",
+      "Updating",
+      "Deleting",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/load-balancers": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "networkId",
+    "type": "uuid",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "listeners",
+    "type": "object[]",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "listeners[].protocol",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "listeners[].port",
+    "type": "integer",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "listeners[].targetPort",
+    "type": "integer",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "backends",
+    "type": "object[]",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "backends[].vmId",
+    "type": "uuid",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "loadBalancerId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/load-balancers/{loadBalancerId}": {
+  "params": [
+   {
+    "name": "loadBalancerId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "networkId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "vip",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners[].protocol",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners[].port",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "listeners[].targetPort",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "backends",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "backends[].vmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Available",
+      "Updating",
+      "Deleting",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "PUT /v1/tenant/load-balancers/{loadBalancerId}": {
+  "params": [
+   {
+    "name": "loadBalancerId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "listeners",
+    "type": "object[]",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "listeners[].protocol",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "listeners[].port",
+    "type": "integer",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "listeners[].targetPort",
+    "type": "integer",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "backends",
+    "type": "object[]",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "backends[].vmId",
+    "type": "uuid",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "204",
+  "response": null
+ },
+ "PATCH /v1/tenant/load-balancers/{loadBalancerId}": {
+  "params": [
+   {
+    "name": "loadBalancerId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "204",
+  "response": null
+ },
+ "DELETE /v1/tenant/load-balancers/{loadBalancerId}": {
+  "params": [
+   {
+    "name": "loadBalancerId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/legal/consent-status": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "mustAcceptTerms",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "documentKey",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "documentVersion",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/legal/document": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "key",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "content",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "effectiveAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "lang",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/legal/acceptance": {
+  "params": [],
+  "body": null,
+  "status": "204",
+  "response": null
+ },
+ "POST /v1/tenant/function-secrets/{name}/versions": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "name",
+    "in": "path",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "version",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/function-secrets": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "latestVersion",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "versions",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "versions[].version",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "versions[].createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy[].functionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy[].functionName",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy[].versionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy[].versionNumber",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy[].secretVersion",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "usedBy[].running",
+     "type": "boolean",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/function-secrets": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "version",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/function-secrets/{name}": {
+  "params": [
+   {
+    "name": "name",
+    "in": "path",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "204",
+  "response": null
+ },
+ "GET /v1/tenant/functions": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Inactive",
+      "Deploying",
+      "Active",
+      "Deleting",
+      "Deleted",
+      "NotFound"
+     ]
+    },
+    {
+     "name": "url",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "runningVersionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "deployingVersionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "authMode",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "keyVersion",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/functions": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "clusterId",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "functionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/functions/{functionId}": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "clusterId",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Inactive",
+      "Deploying",
+      "Active",
+      "Deleting",
+      "Deleted",
+      "NotFound"
+     ]
+    },
+    {
+     "name": "url",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "runningVersionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "deployingVersionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "authMode",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "keyVersion",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/functions/{functionId}": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "POST /v1/tenant/functions/{functionId}/deploy": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "versionId",
+    "type": "uuid",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/functions/{functionId}/logs": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "since",
+    "in": "query",
+    "type": "date-time",
+    "required": false
+   },
+   {
+    "name": "limit",
+    "in": "query",
+    "type": "integer",
+    "required": false
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "time",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "versionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "stream",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/functions/{functionId}/versions": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "number",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "runtime",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "handler",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "memoryMiB",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "timeoutSeconds",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "minInstances",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "maxInstances",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "codeSha256",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "codeBytes",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "env",
+     "type": "object",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "secrets",
+     "type": "object",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "schedule",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/functions/{functionId}/versions": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "config",
+    "type": "object",
+    "required": true,
+    "nullable": false
+   },
+   {
+    "name": "config.runtime",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.handler",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.memoryMiB",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.timeoutSeconds",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.env",
+    "type": "object",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.secrets",
+    "type": "object",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.schedule",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.fromVersionId",
+    "type": "uuid",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.minInstances",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.maxInstances",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "versionId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/functions/{functionId}/key": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "key",
+    "type": "string",
+    "required": false,
+    "nullable": true
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "version",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/functions/{functionId}/key": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/clusters": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/function-clusters": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/function-runtimes": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "supportEndsOn",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "GET /v1/function-sizes": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "memoryMiB",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "cpuMillicores",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "pricePerHour",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/os-images": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "sizeGb",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/templates": {
+  "params": [
+   {
+    "name": "clusterId",
+    "in": "query",
+    "type": "string",
+    "required": false
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "os",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "diskGb",
+     "type": "integer",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "GET /v1/vm-offerings": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "vcpu",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "memoryMb",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "pricePerHour",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/volume-offerings": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "pricePerGbPerHour",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/billing/summary": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "month",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "totalCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "computeCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "storageCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "functionCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perVm",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perVm[].vmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perVm[].vmName",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perVm[].totalCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perFunction",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perFunction[].resourceId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perFunction[].name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "perFunction[].totalCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/billing/invoices/{invoiceId}": {
+  "params": [
+   {
+    "name": "invoiceId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "tenantId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "periodYear",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "periodMonth",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "New",
+      "Paid",
+      "Settled",
+      "Overdue"
+     ]
+    },
+    {
+     "name": "issuedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "dueAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "paidAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "paidBy",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "items",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "items[].resourceType",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "items[].resourceId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "items[].resourceName",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "items[].amount",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "items[].currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "paymentState",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/vms/{vmId}/cost": {
+  "params": [
+   {
+    "name": "vmId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "vmId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "month",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "totalCost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "breakdown",
+     "type": "object[]",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "breakdown[].bucket",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "breakdown[].usageType",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "breakdown[].cost",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "GET /v1/tenant/billing/invoices": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "tenantId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "periodYear",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "periodMonth",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "New",
+      "Paid",
+      "Settled",
+      "Overdue"
+     ]
+    },
+    {
+     "name": "issuedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "dueAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "paidAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "paidBy",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "total",
+     "type": "number",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "currency",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "paymentState",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/billing/invoices/{invoiceId}/pay": {
+  "params": [
+   {
+    "name": "invoiceId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "GET /v1/tenant/api-tokens": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "prefix",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "expiresAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/api-tokens": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "token",
+    "type": "string",
+    "required": false,
+    "nullable": false
+   },
+   {
+    "name": "expiresInDays",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "apiTokenId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "DELETE /v1/tenant/api-tokens/{apiTokenId}": {
+  "params": [
+   {
+    "name": "apiTokenId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "204",
+  "response": null
+ },
+ "GET /v1/tenant/activity": {
+  "params": [],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "resourceType",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "resourceName",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ }
+}

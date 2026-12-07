@@ -1,0 +1,262 @@
+---
+// The API reference in one language (titan-ops features/public-site/design.md#api-reference): a menu by resource, and
+// beside each explanation its curl command and sample answers. Rendered at build time from src/api-reference/.
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import '../styles/tokens.css';
+import { copy } from '../i18n/landing.js';
+import { sections } from '../api-reference/index.js';
+import { buildPage } from '../api-reference/render.js';
+import { highlight } from '../api-reference/highlight.js';
+import { ui } from '../api-reference/words.js';
+import shapes from '../api-reference/shapes.json';
+import Chat from './Chat.astro';
+import brandMark from '../assets/brand-mark.png';
+
+interface Props {
+  lang: 'en' | 'vi';
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const site = copy[lang];
+const groups = buildPage(sections, shapes, lang);
+const places = { path: t.inPath, query: t.inQuery, header: t.inHeader };
+
+// The boxes beside one section: the command, the answers, the other samples.
+function boxesOf(op) {
+  const boxes = [];
+  if (op.curl !== undefined) boxes.push({ title: t.terminal, tabs: [['curl', op.curl]] });
+  if (op.responses.length > 0) boxes.push({ title: t.response, tabs: op.responses });
+  for (const [label, code] of op.samples) boxes.push({ title: /^[[{]/.test(code) ? t.response : t.terminal, tabs: [[label, code]] });
+  return boxes;
+}
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <noscript><style>[data-pane][hidden] { display: block !important; } .search { display: none; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <a class="brand" href={site.home}>
+        <img class="brand-mark" src={brandMark.src} width="28" height="28" alt="" />
+        <span class="brand-name">OpenViCloud <span class="brand-beta">{site.beta}</span></span>
+      </a>
+      <nav aria-label={site.navLabel}>
+        <a href={`${site.home}#pricing`}>{site.nav.pricing}</a>
+        <a href={site.docs}>{site.nav.docs}</a>
+        <a href={site.apiReference} aria-current="page">{site.nav.api}</a>
+        <a class="lang-switch" href={t.switchTo.href} hreflang={t.switchTo.lang} lang={t.switchTo.lang} data-lang-switch={t.switchTo.lang}>{t.switchTo.label}</a>
+        <a class="signup" href={site.docs} data-signup>{site.nav.signup}</a>
+      </nav>
+    </header>
+
+    <div class="shell">
+      <nav class="side" aria-label={t.nav} data-menu>
+        <input class="search" type="search" placeholder={t.search} aria-label={t.searchLabel} data-search />
+        <p class="no-match" data-no-match hidden>{t.noMatch}</p>
+        {groups.map((group) => (
+          <details open>
+            <summary>{group.title}</summary>
+            {group.ops.map((op) => (
+              <a href={`#${op.id}`}>
+                <span>{op.title}</span>
+                {op.method !== undefined && <span class={`method ${op.method}`}>{op.method === 'DELETE' ? 'DEL' : op.method}</span>}
+              </a>
+            ))}
+          </details>
+        ))}
+      </nav>
+
+      <main id="main">
+        {groups.flatMap((group) => group.ops).map((op) => (
+          <section id={op.id} class={op.hero ? 'hero' : ''}>
+            <div class="explain">
+              {op.hero ? (
+                <>
+                  <p class="eyebrow">{t.eyebrow}</p>
+                  <h1>{t.heading} <span>{t.headingAccent}</span></h1>
+                </>
+              ) : (
+                <h2>{op.title}</h2>
+              )}
+              {op.method !== undefined && <p class="route"><span class={`method ${op.method}`}>{op.method}</span><span>{op.path}</span></p>}
+              <Fragment set:html={op.intro} />
+
+              {[[t.parameters, op.params], [t.body, op.body], [t.fields, op.fields]].map(([title, fields]) => fields.length > 0 && (
+                <>
+                  <h3>{title}</h3>
+                  {fields.map((field) => (
+                    <div class="field">
+                      <b>{field.name}</b>
+                      <span class="type">
+                        {field.type}{field.nullable && ` ${t.orNull}`}{field.in !== undefined && ` · ${places[field.in]}`}
+                      </span>
+                      {field.required && <span class="required">{t.required}</span>}
+                      {field.note !== '' && <p set:html={field.note} />}
+                    </div>
+                  ))}
+                </>
+              ))}
+
+              {op.errors.length > 0 && (
+                <>
+                  <h3>{t.errors}</h3>
+                  <div class="table">
+                    <table>
+                      <thead><tr><th>{t.http}</th><th>{t.code}</th><th>{t.when}</th></tr></thead>
+                      <tbody>
+                        {op.errors.map(([status, code, note]) => (
+                          <tr><td>{status}</td><td>{code === null ? '—' : <code>{code}</code>}</td><td set:html={note} /></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div class="samples">
+              <div class="sticky">
+                {boxesOf(op).map((box) => (
+                  <div class="box" data-box>
+                    <div class="dots"><i></i><i></i><i></i><em>{box.title}</em></div>
+                    <div class="bar">
+                      {box.tabs.map(([label], index) => <button type="button" data-tab aria-pressed={index === 0 ? 'true' : 'false'}>{label}</button>)}
+                      <span class="space"></span>
+                      <button type="button" data-copy data-done={t.copied} data-failed={t.copyFailed} hidden>{t.copy}</button>
+                    </div>
+                    {box.tabs.map(([, code], index) => (
+                      code === null
+                        ? <pre data-pane hidden={index !== 0}>{t.noBody}</pre>
+                        : <pre data-pane hidden={index !== 0} tabindex="0" set:html={highlight(code)} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+      </main>
+    </div>
+
+    <Chat lang={lang} />
+
+    <script>
+      import '../scripts/api-reference.js';
+    </script>
+
+    <style is:global>
+      * { box-sizing: border-box; }
+      html { background: var(--color-background); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+      body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      a { color: var(--color-accent); text-underline-offset: 3px; }
+      :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+      h1, h2 { letter-spacing: -0.02em; text-wrap: balance; }
+      [hidden] { display: none !important; }
+      .skip { position: absolute; left: -999px; }
+      .skip:focus { left: 1rem; top: 1rem; background: var(--color-accent); color: var(--color-accent-foreground); padding: 0.5rem 1rem; z-index: 20; }
+
+      .site-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; padding: 0 1.25rem; background: hsl(225 18% 5% / 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--color-border); }
+      .brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: var(--color-foreground); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; }
+      .brand-mark { width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; flex-shrink: 0; }
+      .brand-name { display: flex; align-items: center; gap: 0.625rem; }
+      .brand-beta { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-accent); background: var(--color-accent-soft); border: 1px solid hsl(38 95% 58% / 0.35); padding: 0.125rem 0.5rem; border-radius: 999px; }
+      .site-header nav { display: flex; align-items: center; gap: 1.375rem; margin-left: auto; font-size: 0.9375rem; }
+      .site-header nav a { text-decoration: none; color: var(--color-muted-foreground); white-space: nowrap; }
+      .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--color-foreground); }
+      .site-header nav a.signup { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 0.625rem; background: var(--color-accent); color: var(--color-accent-foreground); font-weight: 600; font-size: 0.875rem; }
+
+      .shell { display: grid; grid-template-columns: 276px minmax(0, 1fr); }
+      .side { position: sticky; top: 4rem; align-self: start; height: calc(100vh - 4rem); overflow-y: auto; background: var(--color-raised); border-right: 1px solid var(--color-border); padding: 14px 12px 40px; }
+      .search { width: 100%; margin: 0 0 10px; padding: 10px 12px; border-radius: 0.625rem; border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-foreground); font: inherit; font-size: 13.5px; }
+      .no-match { margin: 8px; font-size: 13px; color: var(--color-muted-foreground); }
+      .side details { margin-top: 6px; }
+      .side summary { cursor: pointer; font-weight: 700; font-size: 14px; padding: 7px 8px; border-radius: 6px; }
+      .side a { display: flex; justify-content: space-between; gap: 8px; align-items: center; text-decoration: none; color: var(--color-muted-foreground); font-size: 13.5px; padding: 6px 8px 6px 20px; border-radius: 0.5rem; }
+      .side a:hover { color: var(--color-foreground); background: var(--color-surface); }
+      .side a[aria-current] { background: var(--color-accent); color: var(--color-accent-foreground); font-weight: 600; }
+      .side a[aria-current] .method { color: var(--color-accent-foreground); }
+      .method { font: 700 10px/1 var(--font-mono); letter-spacing: 0.04em; flex: none; }
+      .method.GET { color: var(--color-running); }
+      .method.POST { color: hsl(212 70% 78%); }
+      .method.PATCH, .method.PUT { color: hsl(268 70% 80%); }
+      .method.DELETE { color: hsl(0 80% 72%); }
+
+      /* Room under the last section for the chat button. */
+      main { min-width: 0; padding-bottom: 5rem; }
+      section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 36px; padding: 44px 32px; border-bottom: 1px solid var(--color-border); }
+      .explain, .samples { min-width: 0; }
+      section.hero { position: relative; overflow: hidden; padding-top: 60px; padding-bottom: 64px; }
+      section.hero::before { content: ""; position: absolute; top: -45%; right: -10%; left: 30%; height: 38rem; background: radial-gradient(closest-side, hsl(38 95% 58% / 0.2), transparent 70%); pointer-events: none; }
+      section.hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px); background-size: 56px 56px; opacity: 0.3; mask-image: radial-gradient(ellipse 70% 80% at 72% 30%, #000, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 30%, #000, transparent 75%); pointer-events: none; }
+      section.hero > div { position: relative; z-index: 1; }
+      .explain p.eyebrow { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--color-accent); letter-spacing: 0.02em; }
+      h1 { font-size: clamp(2.125rem, 4vw, 3.125rem); line-height: 1.1; font-weight: 800; margin: 0.75rem 0 1rem; }
+      h1 span { display: block; background: linear-gradient(90deg, hsl(42 98% 68%), hsl(24 96% 60%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      h2 { font-size: 1.625rem; line-height: 1.2; font-weight: 800; margin: 0 0 8px; }
+      h3 { font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-accent); margin: 26px 0 6px; }
+      .explain p { margin: 8px 0; max-width: 66ch; color: var(--color-muted-foreground); }
+      .explain b { color: var(--color-foreground); }
+      code { font: 13px var(--font-mono); background: var(--color-surface); color: var(--color-foreground); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+      .explain p.route { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; font: 13px var(--font-mono); overflow-wrap: anywhere; }
+      .route .method { font-size: 11px; border: 1px solid var(--color-border); border-radius: 999px; padding: 5px 9px; }
+      .field { border-top: 1px solid var(--color-border); padding: 10px 0; }
+      .field b { font: 700 13px var(--font-mono); overflow-wrap: anywhere; }
+      .field .type, .field .required { margin-left: 8px; font-size: 12px; color: var(--color-muted-foreground); }
+      .field .required { color: var(--color-accent); }
+      .explain .field p { margin: 3px 0 0; font-size: 14px; }
+      .table { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      td, th { text-align: left; vertical-align: top; border-top: 1px solid var(--color-border); padding: 8px 10px 8px 0; color: var(--color-muted-foreground); }
+      th { font-weight: 600; font-size: 12px; }
+      td code { font-size: 12px; white-space: nowrap; overflow-wrap: normal; }
+
+      .samples .sticky { position: sticky; top: 5rem; }
+      .box { background: linear-gradient(180deg, var(--color-surface), var(--color-raised)); border: 1px solid var(--color-border); border-radius: 1.125rem; padding: 0.875rem; margin-bottom: 16px; box-shadow: 0 30px 80px -30px hsl(0 0% 0% / 0.8); }
+      section.hero .box { box-shadow: 0 0 0 1px hsl(38 95% 58% / 0.22), 0 40px 100px -30px hsl(38 95% 58% / 0.3), 0 30px 80px -30px hsl(0 0% 0% / 0.8); }
+      .dots { display: flex; align-items: center; gap: 0.375rem; margin: 0 2px 0.625rem; }
+      .dots i { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--color-border); }
+      .dots em { margin-left: auto; font: normal 12px var(--font-mono); color: var(--color-muted-foreground); }
+      .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin-bottom: 0.625rem; padding: 0.25rem; border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-background); }
+      .bar .space { flex: 1; }
+      .bar button { font: 600 13px var(--font-sans); background: none; border: 0; border-radius: 0.5rem; color: var(--color-muted-foreground); cursor: pointer; padding: 0 12px; min-height: 34px; }
+      .bar button:hover { color: var(--color-foreground); }
+      .bar button[aria-pressed="true"] { background: var(--color-accent-soft); color: var(--color-accent); }
+      pre { margin: 0; padding: 1rem; border: 1px solid var(--color-border); border-radius: 0.75rem; background: var(--color-background); font: 12.5px/1.75 var(--font-mono); overflow: auto; max-height: 44vh; }
+      .code-key { color: hsl(212 70% 78%); }
+      .code-string { color: hsl(150 55% 66%); }
+      .code-number { color: hsl(268 70% 80%); }
+      .code-comment { color: var(--color-muted-foreground); }
+      .code-word { color: var(--color-accent); }
+
+      @media (max-width: 1100px) {
+        section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        .samples .sticky { position: static; }
+      }
+      @media (max-width: 760px) {
+        .shell { grid-template-columns: minmax(0, 1fr); }
+        .side { position: static; height: auto; max-height: 50vh; border-right: 0; border-bottom: 1px solid var(--color-border); }
+        section { padding: 28px 16px; }
+        .site-header { gap: 0.875rem; }
+        .site-header nav { gap: 0.875rem; }
+        .site-header nav a:not(.signup):not(.lang-switch) { display: none; }
+        .brand-beta { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </body>
+</html>
