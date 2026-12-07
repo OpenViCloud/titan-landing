@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { distProblems, isMain } from './check-dist.mjs';
 
-const pages = ['index.html', 'vi/index.html', 'docs/index.html', 'vi/docs/index.html', '404.html'];
+const pages = ['index.html', 'vi/index.html', 'docs/index.html', 'vi/docs/index.html', 'api-reference/index.html', 'vi/api-reference/index.html', '404.html'];
 const required = [...pages, 'robots.txt', 'config.json', 'favicon.png', 'apple-touch-icon.png'];
 // The head links as the landing and Starlight write them: attribute order and quoting differ between the two.
 const iconHead = '<link rel="shortcut icon" href="/favicon.png" type="image/png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png">';

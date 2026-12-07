@@ -63,7 +63,8 @@ def beta_label_checks(base):
 # The chat box is on every page of the site, its data notice, in the page's language, before the input where a
 # question is typed (titan-ops features/public-site/design.md#chat-assistant).
 CHAT_NOTICE = {"en": "Your questions are stored by OpenViCloud", "vi": "Câu hỏi của bạn được OpenViCloud"}
-CHAT_PAGES = {"/": "en", "/vi/": "vi", "/docs/": "en", "/vi/docs/": "vi", "/docs/guides/vm/": "en", "/vi/docs/guides/vm/": "vi"}
+CHAT_PAGES = {"/": "en", "/vi/": "vi", "/docs/": "en", "/vi/docs/": "vi", "/docs/guides/vm/": "en", "/vi/docs/guides/vm/": "vi",
+              "/api-reference/": "en", "/vi/api-reference/": "vi"}
 
 
 def chat_box_found(page, lang):
@@ -87,7 +88,7 @@ def chat_box_checks(base):
 
 # One icon on every page, the files served as PNG (titan-ops features/public-site/design.md#brand-icon).
 ICON_FILES = ("/favicon.png", "/apple-touch-icon.png")
-ICON_PAGES = ("/", "/vi/", "/docs/", "/vi/docs/")
+ICON_PAGES = ("/", "/vi/", "/docs/", "/vi/docs/", "/api-reference/", "/vi/api-reference/")
 
 
 def icon_checks(base):

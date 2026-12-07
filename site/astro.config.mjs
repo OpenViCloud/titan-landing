@@ -26,6 +26,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Overview', translations: { vi: 'Tổng quan' }, slug: 'docs' },
         { label: 'Known limitations', translations: { vi: 'Giới hạn hiện tại' }, slug: 'docs/known-limitations' },
+        { label: 'API reference', translations: { vi: 'Tài liệu API' }, link: '/api-reference/' },
         {
           label: 'Guides',
           translations: { vi: 'Hướng dẫn' },

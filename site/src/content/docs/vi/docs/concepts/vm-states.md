@@ -45,7 +45,7 @@ Mỗi ngày một lần, OpenViCloud backup mọi VM và volume mà không tắt
 | Gắn volume | `Running`, `Ready`, `Stopped`, `Frozen`, `Starting` |
 | **Thêm SSH key** ([thêm SSH key vào VM đang chạy](/vi/docs/guides/vm/#thêm-ssh-key-vào-vm-đang-chạy)) | `Running` |
 | Phiên SSH ([đăng nhập vào VM](/vi/docs/guides/ssh-keys/)) hoặc phiên console ([console của VM](/vi/docs/guides/vm/#mở-console-của-vm)) | `Running` hoặc `Ready` |
-| **Xoá** | Mọi trạng thái, trừ `Creating`, `Deleting` và `Snapshotting` |
+| **Xoá** | Mọi trạng thái, trừ `Creating`, `Starting`, `Stopping`, `Deleting` và `Snapshotting` |
 
 Một số lưu ý:
 
@@ -53,6 +53,7 @@ Một số lưu ý:
 - Bạn không tạo snapshot hay gắn volume được khi VM đang `Stopping`, `Deleting` hoặc `Snapshotting`, hoặc khi VM ở `Error`. Bạn không tạo snapshot được khi VM đang `Starting`; chờ VM bật xong.
 - Khi một snapshot của VM đang được tạo hoặc đang quay về, VM hiện `Snapshotting`. Bạn không bật, tắt, xoá hay mở phiên SSH hoặc console tới VM được cho tới khi snapshot xong.
 - Khi VM đang `Creating`, nút **Xoá** bị tắt. Chờ VM rời `Creating` rồi hãy xoá.
+- Khi VM đang `Starting` hoặc `Stopping`, bạn vẫn bấm được **Xoá**, nhưng yêu cầu xoá bị từ chối (mã lỗi `VM_INVALID_STATUS`). Chờ VM bật hoặc tắt xong rồi hãy xoá.
 - Nếu bạn bấm Tắt, Bật hoặc Tiếp tục ở trạng thái không hợp lệ, portal báo *VM không ở trạng thái phù hợp cho thao tác này* (mã lỗi `VM_INVALID_STATUS`).
 
 ## Khi VM tự đổi trạng thái

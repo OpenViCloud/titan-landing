@@ -60,6 +60,7 @@ function tokens(line: string) {
           <a href="#features">{t.nav.features}</a>
           <a href="#faq">{t.nav.faq}</a>
           <a href={t.docs}>{t.nav.docs}</a>
+          <a href={t.apiReference}>{t.nav.api}</a>
           <a class="lang-switch" href={t.switchTo.href} hreflang={t.switchTo.lang} lang={t.switchTo.lang} data-lang-switch={t.switchTo.lang}>{t.switchTo.label}</a>
           <a class="button button-primary button-small" href={t.docs} data-signup>{t.nav.signup}</a>
         </nav>
@@ -291,6 +292,7 @@ function tokens(line: string) {
         <span>© OpenViCloud</span>
         <nav aria-label={t.footerLabel}>
           <a href={t.docs}>{t.footer.docs}</a>
+          <a href={t.apiReference}>{t.nav.api}</a>
           <a href="#pricing">{t.footer.pricing}</a>
           <a href={t.limitsPage}>{t.footer.limits}</a>
           <a href="#faq">{t.footer.faq}</a>

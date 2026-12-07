@@ -11,18 +11,20 @@ export function langOfPath(path) {
   return 'en';
 }
 
-// Only the landing and the docs exist in both languages; every other path has no counterpart.
+// Only the landing, the docs and the API reference exist in both languages; every other path has no counterpart.
+function inBothLanguages(path) {
+  return path === '/' || path.startsWith('/docs/') || path === '/api-reference/';
+}
+
 export function counterpartPath(path, targetLang) {
   if (langOfPath(path) === 'vi') {
     const rest = path === '/vi' ? '/' : path.slice('/vi'.length);
     if (targetLang !== 'en') return null;
-    if (rest === '/' || rest.startsWith('/docs/')) return rest;
+    if (inBothLanguages(rest)) return rest;
     return null;
   }
-  if (targetLang !== 'vi') return null;
-  if (path === '/') return '/vi/';
-  if (path.startsWith('/docs/')) return `/vi${path}`;
-  return null;
+  if (targetLang !== 'vi' || !inBothLanguages(path)) return null;
+  return `/vi${path}`;
 }
 
 // Safari private mode and blocked site data throw on every access.

@@ -89,9 +89,10 @@ On the VM's page, the **Overview** tab shows **Stop timeout**. Type a new number
 
 Delete does not wait for the operating system: it cuts the VM's power, then deletes it. Deleting a VM also deletes all of its snapshots. Volumes attached to the VM are detached and kept; a volume is still billed until its deletion finishes ([volumes](/docs/guides/volume/)), except a volume restored from a backup, which stays free.
 
-You cannot delete a VM yet in three cases:
+You cannot delete a VM yet in four cases:
 
 - The VM is still being created. The **Delete** button is disabled while the VM is **Creating**; wait until it is no longer **Creating**, then delete it.
+- The VM is **Starting** or **Stopping**. The button can still be clicked, but the request is refused (code `VM_INVALID_STATUS`). Wait for the start or stop to end, then delete.
 - A snapshot of the VM is being created or reverted. The VM shows **Snapshotting** and the **Delete** button is disabled. Wait for the snapshot to finish, then delete again.
 - A load balancer still sends traffic to this VM: "Cannot delete: a load balancer sends traffic to this VM — remove it from the load balancer first" (code `VM_IS_LOAD_BALANCER_BACKEND`). See [load balancers](/docs/guides/load-balancer/).
 

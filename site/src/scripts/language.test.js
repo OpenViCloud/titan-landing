@@ -33,10 +33,16 @@ test('the counterpart of a page keeps the slug', () => {
   assert.equal(counterpartPath('/vi/docs/concepts/cluster/', 'en'), '/docs/concepts/cluster/');
 });
 
-test('only the landing and the docs have a counterpart', () => {
+test('the API reference has a counterpart', () => {
+  assert.equal(counterpartPath('/api-reference/', 'vi'), '/vi/api-reference/');
+  assert.equal(counterpartPath('/vi/api-reference/', 'en'), '/api-reference/');
+});
+
+test('only the landing, the docs and the API reference have a counterpart', () => {
   assert.equal(counterpartPath('/404.html', 'vi'), null);
   assert.equal(counterpartPath('/config.json', 'vi'), null);
   assert.equal(counterpartPath('/vi/unknown/', 'en'), null);
+  assert.equal(counterpartPath('/api-reference-old/', 'vi'), null);
 });
 
 test('the saved language is read back, and only en or vi count', () => {
