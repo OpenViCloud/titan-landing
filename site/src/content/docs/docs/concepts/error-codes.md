@@ -27,10 +27,16 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
 | `CLUSTER_NOT_FOUND` | 404 | The cluster you chose does not exist. | Choose a cluster from the list. |
+| `CLUSTER_UNREACHABLE` | 503 | The cluster could not be reached. | Try again later. |
+| `CLUSTER_ERROR` | 503 | The cluster answered with an error. | Try again later. |
+| `CLUSTER_UNTRUSTED` | 503 | The cluster refused the connection of OpenViCloud. This is a fault on our side. | Try again later. |
+| `CLUSTER_FINGERPRINT_MISMATCH` | 503 | The certificate of the cluster is not the expected one. This is a fault on our side. | Try again later. |
 | `VM_OFFERING_NOT_FOUND` | 404 | The VM size you chose does not exist. | Choose another size. |
 | `TEMPLATE_NOT_FOUND` | 404 | The template you chose does not exist. | Choose another template. |
 | `TEMPLATE_NOT_SYNCED` | 422 | The template is not in the VM's cluster yet. | Choose another template from that cluster's list. |
 | `TEMPLATE_UNAVAILABLE` | 422 | The template cannot be used in this cluster for now. | Choose another template, or try again later. |
+
+A console connection that cannot reach the cluster closes with close code `4503` and one of the `503` codes above as the close reason.
 
 ## VMs, VM snapshots, SSH and console sessions
 
@@ -99,6 +105,7 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
 | `API_TOKEN_NAME_TAKEN` | 409 | You already have another API token with this name. | Choose another name. |
+| `API_TOKEN_EXISTS` | 409 | This token value is already registered. | Generate a new token value. |
 | `API_TOKEN_NOT_FOUND` | 404 | The token does not exist, or does not belong to your account. Deleting a token twice also gives this. | Reload the API tokens list, see [API tokens](/docs/guides/api-tokens/). |
 | `API_TOKEN_QUOTA_EXCEEDED` | 422 | You already have 20 API tokens; expired ones count until deleted. | Delete a token you no longer need. |
 
@@ -110,7 +117,7 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 | `LOAD_BALANCER_NAME_TAKEN` | 409 | You already have another load balancer with the same name. | Choose another name. |
 | `LOAD_BALANCER_QUOTA_EXCEEDED` | 422 | You have used up the number of load balancers allowed. | Delete a load balancer you no longer need, see [quotas](/docs/concepts/quotas/). |
 | `LOAD_BALANCER_NEEDS_PUBLIC_IPV6` | 422 | The network you chose does not have public IPv6 enabled. | Choose a network with public IPv6, see [public IPv6](/docs/guides/public-ipv6/). |
-| `LOAD_BALANCER_BACKEND_INVALID` | 422 | One of the VMs you chose as a backend is not one of your VMs on that network. | Choose a VM of yours that is on the same network. |
+| `LOAD_BALANCER_BACKEND_INVALID` | 422 | One of the VMs you chose as a backend is not one of your VMs on that network, or is `Creating`, `Deleting`, `Deleted`, `Failed`, `NotFound` or `Unknown`. | Choose a VM of yours on the same network that is in none of those states. |
 | `LOAD_BALANCER_INVALID_STATE` | 422 | The load balancer is in a state that does not allow this action, or the network has no free address left for a new load balancer. | Reload the page to see its current state. |
 | `LOAD_BALANCER_VIP_CONFLICT` | 409 | Two load balancers on the same network requested an address at the same instant and were given the same one. | Try again. |
 

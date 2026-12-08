@@ -179,8 +179,8 @@ function boxesOf(op) {
       .site-header nav a.signup { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 0.625rem; background: var(--color-accent); color: var(--color-accent-foreground); font-weight: 600; font-size: 0.875rem; }
 
       .shell { display: grid; grid-template-columns: 276px minmax(0, 1fr); }
-      .side { position: sticky; top: 4rem; align-self: start; height: calc(100vh - 4rem); overflow-y: auto; background: var(--color-raised); border-right: 1px solid var(--color-border); padding: 14px 12px 40px; }
-      .search { width: 100%; margin: 0 0 10px; padding: 10px 12px; border-radius: 0.625rem; border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-foreground); font: inherit; font-size: 13.5px; }
+      .side { position: sticky; top: 4rem; align-self: start; height: calc(100vh - 4rem); overflow-y: auto; scroll-padding-top: 5rem; background: var(--color-raised); border-right: 1px solid var(--color-border); padding: 0 12px 40px; }
+      .search { position: sticky; top: 10px; box-shadow: 0 0 0 10px var(--color-raised); z-index: 1; width: 100%; margin: 14px 0 10px; padding: 10px 12px; border-radius: 0.625rem; border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-foreground); font: inherit; font-size: 13.5px; }
       .no-match { margin: 8px; font-size: 13px; color: var(--color-muted-foreground); }
       .side details { margin-top: 6px; }
       .side summary { cursor: pointer; font-weight: 700; font-size: 14px; padding: 7px 8px; border-radius: 6px; }

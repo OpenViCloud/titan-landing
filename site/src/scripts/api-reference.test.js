@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { shapesFromSpec } from '../../scripts/api-shapes.mjs';
-import { sections, excluded, pending, operations } from '../api-reference/index.js';
+import { sections, excluded, operations } from '../api-reference/index.js';
 import { buildPage } from '../api-reference/render.js';
 
 // The API reference is written by hand in src/api-reference/; names, types and required fields come from the public
@@ -69,10 +69,10 @@ test('shapes.json is what the contract generates today (run node scripts/api-sha
   assert.deepEqual(shapes, shapesFromSpec(spec));
 });
 
-test('every operation of the contract is written, left out with a reason, or still to be written', () => {
+test('every operation of the contract is written or left out with a reason', () => {
   const written = callable.map(keyOf);
   const left = Object.keys(excluded);
-  const listed = [...written, ...left, ...pending];
+  const listed = [...written, ...left];
   assert.deepEqual(listed.filter((key, index) => listed.indexOf(key) !== index), [], 'listed twice');
   assert.deepEqual(listed.sort(), Object.keys(shapes).sort());
 });

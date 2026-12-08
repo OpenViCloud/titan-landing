@@ -10,6 +10,13 @@ export const ids = {
   vmId: 'bb2f02a8-2d66-413f-accf-d4210af26bf7',
   snapshotId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
   keyAdditionId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+  networkId: '980fdcdc-1893-4ff6-8d1d-afcac0434dae',
+  ruleId: 'c4a7e2b1-5d93-4f0a-8c16-7b2e9d4a1f38',
+  volumeId: '6a1f0c52-9d3e-4b7a-9c41-2f8e5d0b7a13',
+  loadBalancerId: '5d8c1e94-3b27-4a6f-91d0-c7e2f4a8b053',
+  sshKeyId: '9b2d7a10-5c1e-4b7a-8f2a-6d4e1c0b9a55',
+  invoiceId: '5d1c7a42-9e0b-4f6a-b3d8-1a2c4e6f8b90',
+  apiTokenId: 'c4a9e1f7-3b52-4d8e-a6c0-9f1b2d3e4a5c',
 };
 
 // The words of the page itself.
@@ -48,4 +55,11 @@ export const pathNotes = {
   vmId: t('The VM.', 'VM.'),
   snapshotId: t('A snapshot of that VM.', 'Một snapshot của VM đó.'),
   keyAdditionId: t('The key addition.', 'Lần thêm key.'),
+  networkId: t('The network.', 'Network.'),
+  ruleId: t('A firewall rule of that network.', 'Một firewall rule của network đó.'),
+  volumeId: t('The volume.', 'Volume.'),
+  loadBalancerId: t('The load balancer.', 'Load balancer.'),
+  sshKeyId: t('The saved SSH key.', 'SSH key đã lưu.'),
+  invoiceId: t('The invoice.', 'Hoá đơn.'),
+  apiTokenId: t('The API token.', 'Token API.'),
 };
