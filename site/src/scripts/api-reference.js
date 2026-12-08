@@ -34,6 +34,7 @@ function wireSearch() {
   const empty = document.querySelector('[data-no-match]');
   const groups = [...document.querySelectorAll('[data-menu] details')];
   input.addEventListener('input', () => {
+    input.parentElement.scrollTop = 0;
     const wanted = input.value.trim().toLowerCase();
     let found = 0;
     for (const group of groups) {
@@ -52,13 +53,26 @@ function wireSearch() {
   });
 }
 
+// The menu is longer than the window: keep the mark inside it, below the search box, without moving the page.
+function reveal(menu, link) {
+  if (link.hidden || !link.closest('details').open) return;
+  const view = menu.getBoundingClientRect();
+  const item = link.getBoundingClientRect();
+  // 10px: the shadow of the search box covers that much below it.
+  const top = menu.querySelector('[data-search]').getBoundingClientRect().bottom + 10;
+  if (item.top < top) menu.scrollTop += item.top - top;
+  else if (item.bottom > view.bottom) menu.scrollTop += item.bottom - view.bottom;
+}
+
 function wireScrollSpy() {
+  const menu = document.querySelector('[data-menu]');
   const links = new Map([...document.querySelectorAll('[data-menu] a')].map((link) => [link.hash.slice(1), link]));
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       for (const link of links.values()) link.removeAttribute('aria-current');
       links.get(entry.target.id).setAttribute('aria-current', 'true');
+      reveal(menu, links.get(entry.target.id));
     }
   }, { rootMargin: '0px 0px -75% 0px' });
   for (const id of links.keys()) observer.observe(document.getElementById(id));

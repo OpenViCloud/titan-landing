@@ -27,10 +27,16 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
 | `CLUSTER_NOT_FOUND` | 404 | Cluster bạn chọn không tồn tại. | Chọn một cluster trong danh sách. |
+| `CLUSTER_UNREACHABLE` | 503 | Không kết nối được tới cluster. | Thử lại sau. |
+| `CLUSTER_ERROR` | 503 | Cluster trả về lỗi. | Thử lại sau. |
+| `CLUSTER_UNTRUSTED` | 503 | Cluster từ chối kết nối của OpenViCloud. Đây là lỗi phía chúng tôi. | Thử lại sau. |
+| `CLUSTER_FINGERPRINT_MISMATCH` | 503 | Chứng chỉ của cluster không đúng như mong đợi. Đây là lỗi phía chúng tôi. | Thử lại sau. |
 | `VM_OFFERING_NOT_FOUND` | 404 | Size VM bạn chọn không tồn tại. | Chọn một size khác. |
 | `TEMPLATE_NOT_FOUND` | 404 | Template bạn chọn không tồn tại. | Chọn một template khác. |
 | `TEMPLATE_NOT_SYNCED` | 422 | Template chưa có ở cluster của VM. | Chọn template khác trong danh sách của cluster đó. |
 | `TEMPLATE_UNAVAILABLE` | 422 | Template tạm thời không dùng được ở cluster này. | Chọn template khác, hoặc thử lại sau. |
+
+Kết nối console không tới được cluster thì đóng với mã đóng `4503`, lý do đóng là một trong các mã `503` ở trên.
 
 ## VM, snapshot VM, phiên SSH và console
 
@@ -99,6 +105,7 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
 | `API_TOKEN_NAME_TAKEN` | 409 | Bạn đã có một token API khác cùng tên. | Chọn tên khác. |
+| `API_TOKEN_EXISTS` | 409 | Giá trị token này đã được đăng ký. | Sinh một giá trị token mới. |
 | `API_TOKEN_NOT_FOUND` | 404 | Token không tồn tại, hoặc không thuộc tài khoản của bạn. Xoá một token hai lần cũng ra mã này. | Tải lại danh sách token, xem [Token API](/vi/docs/guides/api-tokens/). |
 | `API_TOKEN_QUOTA_EXCEEDED` | 422 | Bạn đã có 20 token API; token hết hạn vẫn tính cho tới khi xoá. | Xoá một token không cần dùng nữa. |
 
@@ -110,7 +117,7 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 | `LOAD_BALANCER_NAME_TAKEN` | 409 | Bạn đã có một load balancer khác cùng tên. | Chọn tên khác. |
 | `LOAD_BALANCER_QUOTA_EXCEEDED` | 422 | Bạn đã dùng hết số load balancer được phép. | Xoá một load balancer không cần dùng nữa, xem [giới hạn](/vi/docs/concepts/quotas/). |
 | `LOAD_BALANCER_NEEDS_PUBLIC_IPV6` | 422 | Network bạn chọn chưa bật IPv6 công khai. | Chọn network đã bật IPv6 công khai, xem [IPv6 công khai](/vi/docs/guides/public-ipv6/). |
-| `LOAD_BALANCER_BACKEND_INVALID` | 422 | Một trong các VM bạn chọn làm backend không phải VM của bạn trên network đó. | Chọn VM của bạn trên cùng network. |
+| `LOAD_BALANCER_BACKEND_INVALID` | 422 | Một trong các VM bạn chọn làm backend không phải VM của bạn trên network đó, hoặc đang `Creating`, `Deleting`, `Deleted`, `Failed`, `NotFound` hay `Unknown`. | Chọn VM của bạn trên cùng network và không ở các trạng thái đó. |
 | `LOAD_BALANCER_INVALID_STATE` | 422 | Load balancer đang ở trạng thái không cho phép thao tác này, hoặc network đã hết địa chỉ trống cho load balancer mới. | Tải lại trang để xem trạng thái hiện tại. |
 | `LOAD_BALANCER_VIP_CONFLICT` | 409 | Hai load balancer cùng network xin địa chỉ cùng lúc và được cấp trùng một địa chỉ. | Thử lại. |
 
