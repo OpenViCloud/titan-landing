@@ -3027,6 +3027,12 @@
      "nullable": false
     },
     {
+     "name": "cronTimeoutSeconds",
+     "type": "integer",
+     "required": false,
+     "nullable": false
+    },
+    {
      "name": "minInstances",
      "type": "integer",
      "required": false,
@@ -3155,6 +3161,12 @@
    },
    {
     "name": "config.maxInstances",
+    "type": "integer",
+    "required": false,
+    "nullable": true
+   },
+   {
+    "name": "config.cronTimeoutSeconds",
     "type": "integer",
     "required": false,
     "nullable": true
