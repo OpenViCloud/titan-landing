@@ -1,9 +1,9 @@
 ---
 title: Command-line tool
-description: Download, verify and install the openvicloud CLI, log in, create and manage VMs and SSH keys, and open an SSH session.
+description: Download, verify and install the openvicloud CLI, log in, create and manage VMs, SSH keys, networks and firewall rules, and open an SSH session.
 ---
 
-`openvicloud` is the command-line client of OpenViCloud. It can log you in, show your [account](/docs/guides/account/) (which the CLI calls a tenant), list the clusters, templates and sizes you can pick, create and manage VMs and SSH keys, and open an SSH session to a VM. Networks, volumes, snapshots, firewall rules and load balancers, and paying invoices, are done on the portal.
+`openvicloud` is the command-line client of OpenViCloud. It can log you in, show your [account](/docs/guides/account/) (which the CLI calls a tenant), list the clusters, templates and sizes you can pick, create and manage VMs, SSH keys, networks and their firewall rules, and open an SSH session to a VM. Volumes, snapshots and load balancers, and paying invoices, are done on the portal.
 
 ## Install with one command
 
@@ -158,13 +158,14 @@ While `OPENVICLOUD_TOKEN` is set, every command — `vm ssh` included — uses t
 - `openvicloud cluster list` / `template list [--cluster <cluster>]` / `size list` — what you can pick when you create a VM. `size list` shows each size's vCPUs, memory and price per hour in VND.
 - `openvicloud vm list` / `get` / `create` / `rename` / `add-ssh-key` / `start` / `stop` / `delete` — see [create and manage VMs](#create-and-manage-vms) and [add an SSH key to a VM](#add-an-ssh-key-to-a-vm).
 - `openvicloud ssh-key add` / `list` / `delete` — see [SSH keys](#ssh-keys).
+- `openvicloud network list` / `get` / `create` / `rename` / `delete` and `openvicloud network rule list` / `add` / `delete` — see [networks and firewall rules](#networks-and-firewall-rules).
 - `openvicloud vm ssh <vm name or id>` — opens an SSH session to a VM.
 - `openvicloud version` — shows the CLI version and the API and login server it talks to.
 - `openvicloud help` and `openvicloud completion` — built-in help and shell autocompletion scripts.
 
 Every command accepts the `-o, --output table` (the default) or `-o, --output json` flag. Commands that print a result (lists, `get`, `tenant get`, `auth status`, `version`, and the ID a create returns) print it in that format; with `json` it is the object the API returned, prices with every digit. Commands that only send a request (`start`, `stop`, `delete`, `rename`) print a line saying the request was sent, which is not part of the output; with `--wait`, `start` and `stop` then print the VM in that format.
 
-Everything else — networks, volumes, snapshots, firewall rules, load balancers, and paying invoices — is done on the portal.
+Everything else — volumes, snapshots, load balancers, and paying invoices — is done on the portal.
 
 ## Create and manage VMs
 
@@ -289,6 +290,24 @@ Notes:
 - Right after a VM starts, `vm ssh` may fail for a few minutes with `VM_AGENT_NOT_READY` or `VM_SSH_NOT_READY` (see [error codes](/docs/concepts/error-codes/)) while the VM finishes booting. If that happens, wait a short while and try again.
 - If the name or ID does not match one of your VMs, the CLI prints `no VM named "<name>" in your tenant: see your VMs on the portal`.
 - If the session is refused for another reason (for example the VM is not Running or Ready), the CLI prints an error. Check the VM's state on the portal and try again once it is Running or Ready.
+
+## Networks and firewall rules
+
+To create a network on a cluster:
+
+```sh
+openvicloud network create web --cluster <cluster> --wait
+```
+
+`--cidr` picks its private IPv4 range (such as `10.0.5.0/24`; by default the cluster picks one), `--ipv6` gives it a public IPv6 range, and `--ingress` and `--egress` (`allow` or `deny`) say what happens to traffic that no rule allows: by default traffic coming in is denied and traffic going out is allowed. `network list`, `network get`, `network rename <network> <new name>` and `network delete <network>` work on the networks you have; a network is deleted only after its VMs and load balancers are.
+
+A firewall rule allows some traffic in or out of a network. To let SSH in over IPv6 from anywhere:
+
+```sh
+openvicloud network rule add web --direction ingress --protocol tcp --port 22 --cidr ::/0
+```
+
+`--protocol` is `tcp`, `udp`, `icmp` or `all`; `--port` takes a port such as `22` or a range such as `1000-2000`, with `tcp` and `udp` only. `network rule list <network>` shows the rules with their IDs, and `network rule delete <network> <rule id>` removes one. `network create`, `network delete` and `network rule add` take `--wait` to return only once the request is done.
 
 ## Understanding errors
 

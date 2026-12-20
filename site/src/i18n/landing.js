@@ -92,7 +92,7 @@ const en = {
   ],
   cli: {
     heading: 'Manage VMs from your terminal',
-    sub: 'openvicloud is the OpenViCloud command-line tool. Log in on the web, then create, stop, start and delete VMs, add SSH keys and open an SSH session to a VM. Networks, volumes, snapshots and invoices stay in the portal.',
+    sub: 'openvicloud is the OpenViCloud command-line tool. Log in on the web, then create, stop, start and delete VMs, add SSH keys, open an SSH session to a VM, and manage networks and their firewall rules. Volumes, snapshots and invoices stay in the portal.',
     installTitle: 'Install on macOS or Linux',
     installCommand: 'curl -fsSL {site}/install.sh | sh',
     siteFallback: 'https://<this site>',
@@ -278,7 +278,7 @@ const vi = {
   ],
   cli: {
     heading: 'Quản lý VM từ terminal',
-    sub: 'openvicloud là công cụ dòng lệnh của OpenViCloud. Đăng nhập trên web, rồi tạo, stop, start và xoá VM, thêm SSH key và mở phiên SSH tới VM. Network, volume, snapshot và hoá đơn vẫn làm trên portal.',
+    sub: 'openvicloud là công cụ dòng lệnh của OpenViCloud. Đăng nhập trên web, rồi tạo, stop, start và xoá VM, thêm SSH key, mở phiên SSH tới VM, và quản lý network cùng firewall rule của nó. Volume, snapshot và hoá đơn vẫn làm trên portal.',
     installTitle: 'Cài trên macOS hoặc Linux',
     installCommand: 'curl -fsSL {site}/install.sh | sh',
     siteFallback: 'https://<địa chỉ site này>',
