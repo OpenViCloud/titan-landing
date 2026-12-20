@@ -1,9 +1,9 @@
 ---
 title: Công cụ dòng lệnh
-description: Tải, kiểm tra và cài đặt CLI openvicloud, đăng nhập, tạo và quản lý VM và SSH key, và mở phiên SSH.
+description: Tải, kiểm tra và cài đặt CLI openvicloud, đăng nhập, tạo và quản lý VM, SSH key, network và firewall rule, và mở phiên SSH.
 ---
 
-`openvicloud` là CLI (công cụ dòng lệnh) của OpenViCloud. CLI cho phép đăng nhập, xem [tài khoản](/vi/docs/guides/account/) của bạn (CLI gọi nó là "tenant"), xem cluster, template và size để chọn, tạo và quản lý VM và SSH key, và mở phiên SSH tới một VM. Network, volume, snapshot, firewall rule và load balancer, cũng như trả hoá đơn, vẫn làm trên portal.
+`openvicloud` là CLI (công cụ dòng lệnh) của OpenViCloud. CLI cho phép đăng nhập, xem [tài khoản](/vi/docs/guides/account/) của bạn (CLI gọi nó là "tenant"), xem cluster, template và size để chọn, tạo và quản lý VM, SSH key, network và firewall rule của nó, và mở phiên SSH tới một VM. Volume, snapshot và load balancer, cũng như trả hoá đơn, vẫn làm trên portal.
 
 ## Cài bằng một lệnh
 
@@ -158,13 +158,14 @@ Khi `OPENVICLOUD_TOKEN` có giá trị, mọi lệnh — kể cả `vm ssh` — 
 - `openvicloud cluster list` / `template list [--cluster <cluster>]` / `size list` — những gì bạn chọn khi tạo VM. `size list` hiện số vCPU, bộ nhớ và giá mỗi giờ (VND) của từng size.
 - `openvicloud vm list` / `get` / `create` / `rename` / `add-ssh-key` / `start` / `stop` / `delete` — xem [tạo và quản lý VM](#tạo-và-quản-lý-vm) và [thêm SSH key vào VM](#thêm-ssh-key-vào-vm).
 - `openvicloud ssh-key add` / `list` / `delete` — xem [SSH key](#ssh-key).
+- `openvicloud network list` / `get` / `create` / `rename` / `delete` và `openvicloud network rule list` / `add` / `delete` — xem [network và firewall rule](#network-và-firewall-rule).
 - `openvicloud vm ssh <tên hoặc id VM>` — mở phiên SSH tới một VM.
 - `openvicloud version` — hiện phiên bản CLI và API, login server đang dùng.
 - `openvicloud help` và `openvicloud completion` — trợ giúp có sẵn và script tự động hoàn thành (autocompletion) cho shell.
 
 Mọi lệnh đều nhận cờ `-o, --output table` (mặc định) hoặc `-o, --output json`. Lệnh in kết quả (các lệnh `list`, `get`, `tenant get`, `auth status`, `version`, và ID mà lệnh tạo trả về) in theo định dạng đó; với `json` là nguyên đối tượng API trả về, giá giữ đủ mọi chữ số. Lệnh chỉ gửi yêu cầu (`start`, `stop`, `delete`, `rename`) in một dòng báo đã gửi, dòng này không thuộc kết quả; có `--wait` thì `start` và `stop` sau đó in VM theo định dạng đó.
 
-Mọi việc khác — network, volume, snapshot, firewall rule, load balancer, trả hoá đơn — vẫn làm trên portal.
+Mọi việc khác — volume, snapshot, load balancer, trả hoá đơn — vẫn làm trên portal.
 
 ## Tạo và quản lý VM
 
@@ -289,6 +290,24 @@ Lưu ý:
 - Ngay sau khi VM bật, `vm ssh` có thể báo lỗi `VM_AGENT_NOT_READY` hoặc `VM_SSH_NOT_READY` trong vài phút (xem [mã lỗi](/vi/docs/concepts/error-codes/)) trong lúc VM khởi động xong. Nếu gặp vậy, chờ một chút rồi thử lại.
 - Nếu tên hoặc id không khớp VM nào của bạn, CLI in `no VM named "<name>" in your tenant: see your VMs on the portal`.
 - Nếu phiên bị từ chối vì lý do khác (ví dụ VM chưa ở trạng thái Running hoặc Ready), CLI in ra một lỗi. Hãy kiểm tra trạng thái VM trên portal rồi thử lại khi VM đã Running hoặc Ready.
+
+## Network và firewall rule
+
+Tạo một network trên một cluster:
+
+```sh
+openvicloud network create web --cluster <cluster> --wait
+```
+
+`--cidr` chọn dải IPv4 riêng của nó (như `10.0.5.0/24`; mặc định cluster tự chọn), `--ipv6` cấp cho nó một dải IPv6 public, còn `--ingress` và `--egress` (`allow` hoặc `deny`) quyết định lưu lượng không rule nào cho phép thì sao: mặc định chặn chiều vào, cho chiều ra. `network list`, `network get`, `network rename <network> <tên mới>` và `network delete <network>` làm việc trên các network bạn có; network chỉ xoá được sau khi các VM và load balancer của nó đã xoá.
+
+Firewall rule cho phép một phần lưu lượng vào hoặc ra network. Cho SSH vào qua IPv6 từ mọi nơi:
+
+```sh
+openvicloud network rule add web --direction ingress --protocol tcp --port 22 --cidr ::/0
+```
+
+`--protocol` là `tcp`, `udp`, `icmp` hoặc `all`; `--port` nhận một port như `22` hoặc một dải như `1000-2000`, chỉ với `tcp` và `udp`. `network rule list <network>` liệt kê rule kèm ID, và `network rule delete <network> <id rule>` xoá một rule. `network create`, `network delete` và `network rule add` nhận `--wait` để chỉ trả về khi yêu cầu đã xong.
 
 ## Hiểu các thông báo lỗi
 
