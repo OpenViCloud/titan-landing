@@ -39,6 +39,8 @@ Khi function chạy, nội dung zip chỉ đọc: chỉ ghi file dưới `/tmp`.
 
 Portal tạo function, tải zip lên làm phiên bản đầu tiên, rồi deploy nó. Function hiện **Deploying**, rồi **Active**: khi đó URL của nó trả lời. Lần deploy đầu của một function mất tối đa khoảng một phút. Nếu tải lên hoặc deploy không thành công sau khi function đã được tạo, function vẫn được giữ: sửa theo thông báo rồi bấm **Tạo và deploy** lần nữa, portal tải lên đúng function đó.
 
+URL của function dùng để thử. Mọi URL function nằm dưới cùng một domain, nên cookie mà một function đặt cho cả domain cũng tới function của khách hàng khác, và trình duyệt coi request từ trang của một function tới function khác là cùng site. Đừng dùng cookie để đăng nhập trên URL function. Trang function trên portal nói điều này dưới URL.
+
 Function không có lần gọi nào trong khoảng một phút thì không còn instance nào chạy. Lần gọi kế tiếp khởi động một instance, mất vài giây; các lần gọi sau đó được trả lời ngay. Mỗi function chạy tối đa 10 instance, mỗi instance trả lời một request một lúc.
 
 ## Chạy theo lịch

@@ -39,6 +39,8 @@ The zip is read-only when the function runs: write files under `/tmp` only. For 
 
 The portal creates the function, uploads the zip as its first version, and deploys it. The function shows **Deploying**, then **Active**: its URL then answers. The first deploy of a function takes up to about a minute. If the upload or the deploy fails after the function was created, the function is kept: fix what the message says and click **Create and deploy** again, it uploads to the same function.
 
+The URL of a function is for testing. Every function URL is under the same domain, so a cookie that one function sets for the whole domain also reaches the functions of other customers, and a browser treats a request from one function's page to another function as coming from the same site. Do not use cookies on a function URL to sign users in. The function page in the portal says this under the URL.
+
 A function with no calls for about a minute has no instance running. The next call starts one, which takes a few seconds; calls that follow are answered at once. A function runs at most 10 instances, each answering one request at a time.
 
 ## Run on a schedule
