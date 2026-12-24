@@ -40,8 +40,8 @@ Astro's preview server, which answers a missing page with `404.html` and status 
 python3 site/scripts/probe.py http://localhost:4329
 ```
 
-Two checks read headers that only the image's `site/nginx.conf` sets, so they fail there: `404 not cached` and
-`config.json not cached`.
+Some checks read headers that only the image's nginx sets, so they fail there: `404 not cached`,
+`config.json not cached` and every `security headers` check.
 
 `site/` checks that the bold labels of its docs are labels the portal shows. It reads `portal-labels/` (the portal's
 words) and the API contract `api/openapi-v1.json`, both copies made at a pinned commit:

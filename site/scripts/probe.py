@@ -5,6 +5,9 @@ titan-ops features/public-site/design.md#chat-assistant).
 Usage: python3 probe.py <base-url>   e.g. http://localhost:8080, https://openvicloud.com
 Prints one line per check and a final PROBE_RESULT=PASS|FAIL line; exit code 1 on any failure.
 """
+import base64
+import hashlib
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -105,6 +108,44 @@ def icon_checks(base):
     return results
 
 
+# The same headers on every nginx location, one file of /_astro/ included; the page policy names the hash of every inline
+# script the page has (titan-ops architecture/security-headers.md#security-headers).
+HEADER_PATHS = ("/", "/vi/", "/docs/", "/docs/guides/vm/", "/api-reference/", "/install.sh", "/config.json", "/favicon.png",
+                "/missing-page-" + "h" * 8)
+SECURITY_HEADERS = {
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+}
+
+
+def inline_script_hashes(page):
+    hashes = []
+    for attributes, body in re.findall(r"<script\b([^>]*)>(.*?)</script>", page, re.S):
+        if "src=" not in attributes:
+            digest = hashlib.sha256(body.encode()).digest()
+            hashes.append(f"'sha256-{base64.b64encode(digest).decode()}'")
+    return hashes
+
+
+def security_header_checks(base):
+    results = []
+    built = re.search(r'/_astro/[^"]+\.(?:css|js)', fetch(base + "/")[2])
+    results.append(("/ names a file of /_astro/", built is not None, f"found={built is not None}"))
+    for path in HEADER_PATHS + ((built.group(0),) if built else ()):
+        _, headers, body = fetch(base + path)
+        wrong = [f"{name}={headers.get(name)}" for name, value in SECURITY_HEADERS.items() if headers.get(name) != value]
+        policy = headers.get("Content-Security-Policy") or ""
+        scripts = policy.partition("script-src ")[2].partition(";")[0].split()
+        unlisted = [value for value in inline_script_hashes(body) if value not in scripts]
+        strict = "'unsafe-inline'" not in scripts and "https://static.cloudflareinsights.com" in scripts and "'self'" in scripts and "frame-ancestors 'none'" in policy
+        rendered = "@" not in policy and "connect-src 'self' http" in policy
+        ok = not wrong and strict and rendered and not unlisted
+        results.append((f"{path} security headers", ok, f"wrong={wrong} strict={strict} API named={rendered} inline scripts not listed={unlisted}"))
+    return results
+
+
 def main():
     base = sys.argv[1].rstrip("/")
     results = []
@@ -144,6 +185,7 @@ def main():
     results.extend(chat_box_checks(base))
     results.extend(cli_download_checks(base))
     results.extend(install_script_checks(base))
+    results.extend(security_header_checks(base))
 
     failed = 0
     for name, ok, detail in results:
