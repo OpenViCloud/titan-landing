@@ -140,6 +140,10 @@ Kết nối console không tới được cluster thì đóng với mã đóng `
 | `FUNCTION_LOGS_UNAVAILABLE` | 503 | Kho log không trả lời. | Thử lại sau vài phút. Function của bạn vẫn chạy. |
 | `FUNCTION_KEY_UNSUPPORTED` | 422 | Bạn khoá URL của một function bằng khoá trong khi runtime của phiên bản đang chạy không kiểm tra khoá, hoặc deploy một phiên bản có runtime như vậy lên function đã có khoá. Go không kiểm tra. | Dùng runtime Python hoặc Node.js cho function có khoá, hoặc gỡ khoá trước. |
 | `FUNCTION_KEY_LIMIT` | 422 | Khoá của function này đã đổi tới số lần tối đa (999; lần hỏng và việc gỡ khoá cũng tính). | Tạo function mới và chuyển người gọi sang đó. |
+| `INVALID_FUNCTION_HOSTNAME` | 422 | Không thêm được hostname này: mỗi nhãn dài 1 tới 63 ký tự, gồm chữ, số hay `-`, không mở đầu hay kết thúc bằng `-`; tên có ít nhất hai nhãn và tối đa 253 ký tự, nhãn cuối không chỉ toàn số, và chỉ dùng ký tự ASCII (tên có chữ khác thì viết ở dạng `xn--`). Wildcard (`*`), `ovc-run.com`, `openvicloud.com` và tên dưới hai domain này cũng bị từ chối. Chữ hoa và dấu chấm cuối vẫn được: hostname được lưu bằng chữ thường, bỏ dấu chấm. | Dùng một hostname thuộc domain của bạn, ví dụ `api.example.com`. |
+| `FUNCTION_HOSTNAME_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 5 hostname trên mọi function. | Xoá một hostname không còn cần. |
+| `FUNCTION_HOSTNAME_TAKEN` | 409 | Một function, của bạn hay của tài khoản khác, đã có hostname này. | Nếu nó nằm trên function của bạn, xoá nó ở đó và chờ tới khi nó không còn trong danh sách. Nếu không, dùng hostname khác. |
+| `FUNCTION_HOSTNAME_NOT_FOUND` | 404 | Function này không có hostname nào mang id này. | Tải lại danh sách hostname của function. |
 
 ## Hoá đơn
 

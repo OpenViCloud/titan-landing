@@ -80,7 +80,7 @@ test('every operation of the contract is written or left out with a reason', () 
 test('only functions and top-ups are left out', () => {
   const wrong = Object.keys(excluded).filter((key) => !/\/(functions|function-secrets|function-clusters|function-runtimes|function-sizes|topups)\b/.test(key));
   assert.deepEqual(wrong, []);
-  assert.equal(Object.keys(excluded).length, 19);
+  assert.equal(Object.keys(excluded).length, 22);
 });
 
 test('section ids are unique', () => {
