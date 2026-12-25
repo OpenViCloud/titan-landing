@@ -2667,6 +2667,112 @@
   "status": "204",
   "response": null
  },
+ "GET /v1/tenant/functions/{functionId}/hostnames": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "200",
+  "response": {
+   "array": true,
+   "fields": [
+    {
+     "name": "id",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "hostname",
+     "type": "string",
+     "required": false,
+     "nullable": false
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": false,
+     "nullable": false,
+     "values": [
+      "Creating",
+      "Deleting",
+      "WaitingForDns",
+      "WaitingForCertificate",
+      "Active",
+      "Unknown",
+      "NotFound",
+      "Failed",
+      "Deleted"
+     ]
+    },
+    {
+     "name": "cnameTarget",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailureReason",
+     "type": "string",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "requestFailedAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": true
+    },
+    {
+     "name": "createdAt",
+     "type": "date-time",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
+ "POST /v1/tenant/functions/{functionId}/hostnames": {
+  "params": [
+   {
+    "name": "Idempotency-Key",
+    "in": "header",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": [
+   {
+    "name": "hostname",
+    "type": "string",
+    "required": true,
+    "nullable": false
+   }
+  ],
+  "status": "201",
+  "response": {
+   "array": false,
+   "fields": [
+    {
+     "name": "hostnameId",
+     "type": "uuid",
+     "required": false,
+     "nullable": false
+    }
+   ]
+  }
+ },
  "GET /v1/tenant/functions": {
   "params": [],
   "body": null,
@@ -2894,6 +3000,25 @@
   "params": [
    {
     "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   }
+  ],
+  "body": null,
+  "status": "202",
+  "response": null
+ },
+ "DELETE /v1/tenant/functions/{functionId}/hostnames/{hostnameId}": {
+  "params": [
+   {
+    "name": "functionId",
+    "in": "path",
+    "type": "uuid",
+    "required": true
+   },
+   {
+    "name": "hostnameId",
     "in": "path",
     "type": "uuid",
     "required": true
