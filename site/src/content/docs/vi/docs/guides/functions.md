@@ -71,9 +71,22 @@ Tab **Phiên bản** liệt kê các phiên bản được giữ, mới nhất t
 
 Tab **Log** hiện những gì function ghi ra standard output và standard error, mới nhất trước, kèm thời điểm, luồng (`stdout`, `stderr`, hoặc `titan` cho dòng do nền tảng ghi, ví dụ một lần chạy bị dừng vì quá timeout) và phiên bản. Chọn **Khoảng thời gian** tới 7 ngày rồi bấm **Làm mới**. Một dòng hiện ra vài giây sau khi function ghi nó. Log được giữ 7 ngày.
 
+## Dùng tên miền của bạn
+
+Function còn có thể trả lời trên một tên miền của bạn, ví dụ `api.example.com`.
+
+1. Ở trang của function, mở tab **Tên miền**. Function nhận tên miền khi đã có một lần deploy thành công.
+2. Gõ tên miền rồi bấm **Thêm**.
+3. Ở nơi bạn quản lý DNS, thêm bản ghi CNAME từ tên miền tới tên ở cột **Trỏ CNAME tới**. Trên Cloudflare, đặt bản ghi ở chế độ **DNS only**.
+4. Trạng thái là **WaitingForDns** tới khi bản ghi được thấy, rồi **WaitingForCertificate** trong lúc cấp chứng chỉ, rồi **Active**: function trả lời trên `https://` và tên miền của bạn. Danh sách tự làm mới.
+
+Tên miền chưa Active sau 7 ngày sẽ bị gỡ. Hãy dùng một tên thuộc domain của bạn, ví dụ `api.example.com`: nhiều nơi quản lý DNS không cho đặt bản ghi CNAME trên chính domain. Mỗi tài khoản có tối đa 5 tên miền trên tất cả function (`FUNCTION_HOSTNAME_QUOTA_EXCEEDED`), và một tên miền chỉ ở trên một function (`FUNCTION_HOSTNAME_TAKEN`).
+
+Để gỡ một tên miền, bấm biểu tượng xoá ở hàng của nó, rồi **Xác nhận**. Bản ghi CNAME vẫn còn ở nơi bạn quản lý DNS: hãy tự xoá ở đó. CLI (`openvicloud function hostname add`, `list`, `delete`) và Terraform (`openvicloud_function_hostname`) làm được việc tương tự.
+
 ## Xoá function
 
-Bấm biểu tượng xoá ở hàng của nó, hoặc ở trang của nó, rồi bấm **Xác nhận**. URL của nó ngừng trả lời và lịch của nó ngừng chạy. Không xoá được function trong lúc đang deploy.
+Bấm biểu tượng xoá ở hàng của nó, hoặc ở trang của nó, rồi bấm **Xác nhận**. URL và tên miền riêng của nó ngừng trả lời, và lịch của nó ngừng chạy. Không xoá được function trong lúc đang deploy.
 
 ## Giới hạn
 
@@ -88,5 +101,6 @@ Bấm biểu tượng xoá ở hàng của nó, hoặc ở trang của nó, rồ
 | Instance của một function | 10, mỗi instance trả lời một request một lúc |
 | Body request | 6 MiB |
 | Log | giữ 7 ngày |
+| Tên miền riêng | 5 mỗi tài khoản, trên tất cả function (`FUNCTION_HOSTNAME_QUOTA_EXCEEDED`) |
 
 Mã lỗi ở trang [mã lỗi](/vi/docs/concepts/error-codes/#function).

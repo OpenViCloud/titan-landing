@@ -71,9 +71,22 @@ The **Versions** tab lists the versions kept, newest first: the five newest, plu
 
 The **Logs** tab shows what your function writes to standard output and standard error, newest first, with the time, the stream (`stdout`, `stderr`, or `titan` for a line the platform writes, such as a run stopped at its timeout) and the version. Choose a **Time range** up to 7 days and click **Refresh**. A line shows up a few seconds after your function writes it. Logs are kept for 7 days.
 
+## Use your own domain
+
+A function can also answer on a hostname of your own, such as `api.example.com`.
+
+1. On the function's page, open the **Domains** tab. The function takes a hostname once a deploy of it has succeeded.
+2. Type the hostname and click **Add**.
+3. At your DNS provider, add a CNAME record from the hostname to the name in the **CNAME target** column. On Cloudflare, set the record to **DNS only**.
+4. The status is **WaitingForDns** until the record is seen, then **WaitingForCertificate** while the certificate is issued, then **Active**: the function answers on `https://` and your hostname. The list refreshes by itself.
+
+A hostname that is not Active within 7 days is removed. Use a name under your domain, such as `api.example.com`: many DNS providers refuse a CNAME record on the domain itself. An account has at most 5 hostnames over all its functions (`FUNCTION_HOSTNAME_QUOTA_EXCEEDED`), and a hostname is on one function only (`FUNCTION_HOSTNAME_TAKEN`).
+
+To remove a hostname, click the delete icon on its row, then **Confirm**. Your CNAME record stays at your DNS provider: remove it there. The CLI (`openvicloud function hostname add`, `list`, `delete`) and Terraform (`openvicloud_function_hostname`) do the same.
+
 ## Delete a function
 
-Click the delete icon on its row, or on its page, then click **Confirm**. Its URL stops answering and its schedule stops. A function cannot be deleted while a deploy is going on.
+Click the delete icon on its row, or on its page, then click **Confirm**. Its URL and its own hostnames stop answering, and its schedule stops. A function cannot be deleted while a deploy is going on.
 
 ## Limits
 
@@ -88,5 +101,6 @@ Click the delete icon on its row, or on its page, then click **Confirm**. Its UR
 | Instances of a function | 10, each answering one request at a time |
 | Request body | 6 MiB |
 | Logs | kept 7 days |
+| Hostnames of your own domains | 5 per account, over all functions (`FUNCTION_HOSTNAME_QUOTA_EXCEEDED`) |
 
 The error codes are on the [error codes](/docs/concepts/error-codes/#functions) page.
