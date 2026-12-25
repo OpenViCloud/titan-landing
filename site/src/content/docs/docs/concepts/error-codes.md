@@ -140,10 +140,10 @@ A console connection that cannot reach the cluster closes with close code `4503`
 | `FUNCTION_LOGS_UNAVAILABLE` | 503 | The log store did not answer. | Try again in a few minutes. Your functions keep running. |
 | `FUNCTION_KEY_UNSUPPORTED` | 422 | You asked to lock a function's URL with a key while the runtime of the running version does not check keys, or to deploy a version with such a runtime on a function that has a key. Go does not. | Use a Python or Node.js runtime for a function with a key, or remove the key first. |
 | `FUNCTION_KEY_LIMIT` | 422 | The key of this function has been changed the most times it allows (999; failed attempts and removing the key count too). | Create a new function and move your callers to it. |
-| `INVALID_FUNCTION_HOSTNAME` | 422 | The hostname is not one you can add: each label is 1 to 63 letters, digits or `-`, and does not start or end with `-`; the name has at least two labels and at most 253 characters, its last label is not only digits, and it is ASCII only. A wildcard (`*`), `ovc-run.com`, `openvicloud.com` and names under these two are refused too. Upper-case letters and a trailing dot are fine: the hostname is kept in lower case, without the dot. | Use a hostname of your own domain, for example `api.example.com`. |
+| `INVALID_FUNCTION_HOSTNAME` | 422 | The hostname is not one you can add: each label is 1 to 63 letters, digits or `-`, and does not start or end with `-`; the name has at least two labels and at most 253 characters, its last label is not only digits, and it is ASCII only (write a name with other letters in its `xn--` form). A wildcard (`*`), `ovc-run.com`, `openvicloud.com` and names under these two are refused too. Upper-case letters and a trailing dot are fine: the hostname is kept in lower case, without the dot. | Use a hostname of your own domain, for example `api.example.com`. |
 | `FUNCTION_HOSTNAME_QUOTA_EXCEEDED` | 422 | Your account already has 5 hostnames over all its functions. | Delete a hostname you no longer need. |
-| `FUNCTION_HOSTNAME_TAKEN` | 409 | A function, of your account or of another, already has this hostname. | If it is on one of your functions, delete it there first. Otherwise use another hostname. |
-| `FUNCTION_HOSTNAME_NOT_FOUND` | 404 | The hostname does not exist on this function, or was deleted. | Reload the function's hostnames. |
+| `FUNCTION_HOSTNAME_TAKEN` | 409 | A function, of your account or of another, already has this hostname. | If it is on one of your functions, delete it there and wait until it is gone from the list. Otherwise use another hostname. |
+| `FUNCTION_HOSTNAME_NOT_FOUND` | 404 | No hostname with this id is on this function. | Reload the function's hostnames. |
 
 ## Invoices
 

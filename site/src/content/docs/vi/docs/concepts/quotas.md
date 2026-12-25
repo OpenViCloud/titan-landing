@@ -61,7 +61,7 @@ Các giới hạn này giống nhau cho mọi tài khoản. OpenViCloud không �
 | Function secret | 50 mỗi tài khoản | `FUNCTION_SECRET_QUOTA_EXCEEDED` |
 | Hostname thuộc domain của bạn trên function | 5 mỗi tài khoản | `FUNCTION_HOSTNAME_QUOTA_EXCEEDED` |
 
-Một function được tính từ lúc tạo tới khi xoá xong. Một hostname được tính từ lúc thêm tới khi bạn xoá nó.
+Một function được tính từ lúc tạo tới khi xoá xong.
 
 ## Thay đổi giới hạn
 

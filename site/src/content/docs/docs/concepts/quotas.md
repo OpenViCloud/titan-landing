@@ -61,7 +61,7 @@ These limits are the same for every account. OpenViCloud does not change them pe
 | Function secrets | 50 per account | `FUNCTION_SECRET_QUOTA_EXCEEDED` |
 | Hostnames of your own domains on functions | 5 per account | `FUNCTION_HOSTNAME_QUOTA_EXCEEDED` |
 
-A function counts from when it is created until its deletion is finished. A hostname counts from when it is added until you delete it.
+A function counts from when it is created until its deletion is finished.
 
 ## Changing quotas
 
