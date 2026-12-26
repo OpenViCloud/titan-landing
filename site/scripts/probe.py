@@ -139,7 +139,8 @@ def security_header_checks(base):
         policy = headers.get("Content-Security-Policy") or ""
         scripts = policy.partition("script-src ")[2].partition(";")[0].split()
         unlisted = [value for value in inline_script_hashes(body) if value not in scripts]
-        strict = "'unsafe-inline'" not in scripts and "https://static.cloudflareinsights.com" in scripts and "'self'" in scripts and "frame-ancestors 'none'" in policy
+        listed = {"'self'", "https://static.cloudflareinsights.com"} <= set(scripts)
+        strict = listed and "'unsafe-inline'" not in scripts and "frame-ancestors 'none'" in policy
         rendered = "@" not in policy and "connect-src 'self' http" in policy
         ok = not wrong and strict and rendered and not unlisted
         results.append((f"{path} security headers", ok, f"wrong={wrong} strict={strict} API named={rendered} inline scripts not listed={unlisted}"))
