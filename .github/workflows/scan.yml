@@ -19,4 +19,4 @@ jobs:
     uses: OpenViCloud/titan-regression/.github/workflows/vulnerability-scan.yml@main
     with:
       npm: '["site", "chat"]'
-      code: '["javascript-typescript"]'
+      code: '["javascript-typescript", "python"]'

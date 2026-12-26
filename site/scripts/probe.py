@@ -122,7 +122,7 @@ SECURITY_HEADERS = {
 
 def inline_script_hashes(page):
     hashes = []
-    for attributes, body in re.findall(r"<script\b([^>]*)>(.*?)</script>", page, re.S):
+    for attributes, body in re.findall(r"<script\b([^>]*)>(.*?)</script\b[^>]*>", page, re.S | re.I):
         if "src=" not in attributes:
             digest = hashlib.sha256(body.encode()).digest()
             hashes.append(f"'sha256-{base64.b64encode(digest).decode()}'")
