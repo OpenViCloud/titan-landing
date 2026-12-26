@@ -160,7 +160,7 @@ const cliPage = { en: join(enDir, 'guides', 'cli.md'), vi: join(viDir, 'guides',
 // value without spaces that the panel picks; a page line that is only a `<…>` matches nothing. A panel line `…` marks
 // lines the panel leaves out.
 export function sessionLinesOnNoPage(panelLines, page) {
-  const fixedText = (line) => line.replace(/<[^<>]+>/g, '').trim() !== '';
+  const fixedText = (line) => line.split(/<[^<>]+>/).some((piece) => piece.trim() !== '');
   const patterns = codeLines(page).filter(fixedText).map((line) => {
     const pieces = line.split(/<[^<>]+>/).map((piece) => piece.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     return new RegExp(`^${pieces.join('\\S+')}$`);

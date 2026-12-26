@@ -12,7 +12,7 @@ const PLACEHOLDER = '@INLINE_SCRIPTS@';
 export function inlineScriptHashes(pages) {
   const hashes = new Set();
   for (const page of pages) {
-    for (const [, attributes, body] of page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    for (const [, attributes, body] of page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
       if (/\bsrc=/.test(attributes)) continue;
       hashes.add(`'sha256-${createHash('sha256').update(body).digest('base64')}'`);
     }
