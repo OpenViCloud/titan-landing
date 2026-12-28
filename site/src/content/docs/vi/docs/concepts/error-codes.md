@@ -24,13 +24,13 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 
 ## Chữ không được nhận
 
-Để chữ nguy hiểm không vào hệ thống, tên hay bất kỳ đoạn chữ nào bạn gửi đều bị từ chối với `VALIDATION_ERROR` khi có một trong các thứ sau. Trường `title` nêu tên field.
+Để chữ nguy hiểm không vào hệ thống, tên hay bất kỳ đoạn chữ nào bạn gửi đều bị từ chối với `VALIDATION_ERROR` khi có một trong các thứ sau. Trường `title` nêu tên field, trừ khi chữ bị từ chối là chính tên field hay tên tham số query.
 
 - Một trong các ký tự `<` `>` `'` `"` `;` `\` `$` `{` `}` `|` `&` `=` hoặc dấu backtick, hai dấu gạch nối liền nhau (`--`), hoặc `/*`.
 - Tab, xuống dòng hay ký tự điều khiển khác.
 - Một trong các từ sau khi đứng riêng, viết hoa hay viết thường: `select`, `insert`, `update`, `delete`, `drop`, `alter`, `create`, `truncate`, `union`, `exec`, `execute`, `grant`, `revoke`. `update server` bị từ chối; `update-server` thì không.
 
-Chữ có dấu, khoảng trắng, dấu chấm, gạch nối và gạch dưới đều được nhận, trừ khi field đó có quy tắc chặt hơn. Tài liệu cloud-init của VM, mật khẩu console, SSH public key, giá trị secret và biến môi trường của function không theo danh sách này. `Idempotency-Key` thì có, và dài tối đa 255 ký tự.
+Chữ có dấu, khoảng trắng, dấu chấm, gạch nối và gạch dưới đều được nhận, trừ khi field đó có quy tắc chặt hơn. Các thứ sau không theo danh sách này, chỉ bị từ chối khi có ký tự NUL: tài liệu cloud-init của VM, mật khẩu console, SSH public key, API token hay key của function do bạn tự sinh, ticket console, và giá trị của secret và biến môi trường của function (tên của chúng thì vẫn theo). `Idempotency-Key` thì có, và dài tối đa 255 ký tự.
 
 ## Cluster, size và template
 
@@ -136,7 +136,7 @@ Kết nối console không tới được cluster thì đóng với mã đóng `
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
 | `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function. |
-| `INVALID_STATUS` | 422 | Function, hoặc một hostname của nó, chưa ở trạng thái cho phép việc này: đang deploy hay đang xoá, phiên bản đó đang chạy rồi, hostname đang được thêm hay xoá, hoặc function chưa deploy lần nào. Trường `title` nói lý do. | Đọc lại function, chờ thao tác đang chạy xong rồi thử lại. |
+| `INVALID_STATUS` | 422 | Function, hoặc một hostname của nó, chưa ở trạng thái cho phép việc này: đang deploy hay đang xoá, hostname đang được thêm hay xoá, function đã bị xoá, chưa deploy lần nào, hoặc không còn trên cụm. Trường `title` nói việc gì bị từ chối. | Đọc lại function. Có thao tác đang chạy thì chờ xong rồi thử lại. Function chưa deploy lần nào hay không còn trên cụm thì deploy trước. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất, phiên bản đang chạy và phiên bản đang deploy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 20 function. | Xoá một function không còn cần. |
 | `FUNCTION_INSTANCE_QUOTA_EXCEEDED` | 422 | Deploy phiên bản này làm các function của bạn giữ chạy quá 10 instance cùng lúc. Một phiên bản giữ instance chạy khi không có request qua `minInstances` của nó; tổng tính phiên bản đang chạy hay đang deploy của mỗi function, với phiên bản này thay phiên bản đang chạy của function đó. `title` nêu tổng. | Deploy một phiên bản giữ ít instance hơn (`minInstances` thấp hơn), hoặc trước đó deploy một phiên bản giữ ít instance hơn của function khác. |

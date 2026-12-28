@@ -56,7 +56,7 @@ export const gettingStarted = {
         [401, null, t('The token is missing, mistyped, expired or deleted. No body.', 'Token thiếu, gõ sai, đã hết hạn hay đã bị xoá. Không có body.')],
         [403, 'TENANT_PENDING_APPROVAL', t('Your account waits for approval: you can read but not change.', 'Tài khoản đang chờ duyệt: bạn đọc được nhưng chưa thay đổi được gì.')],
         [403, 'TENANT_SUSPENDED', t('Your account is suspended: you can read but not change.', 'Tài khoản đang bị tạm khoá: bạn đọc được nhưng không thay đổi được gì.')],
-        [500, 'INTERNAL_ERROR', t('A system error. Try again in a few minutes.', 'Lỗi phía hệ thống. Thử lại sau ít phút.')],
+        [500, 'INTERNAL_ERROR', t('A system error. Try again in a few minutes. If it keeps failing, contact us and quote the code in <code>title</code>.', 'Lỗi phía hệ thống. Thử lại sau ít phút. Nếu vẫn lỗi, liên hệ chúng tôi và gửi kèm mã trong <code>title</code>.')],
       ],
       samples: [['422', JSON.stringify({ status: 422, title: 'Idempotency-Key already used with a different request body.', code: 'IDEMPOTENCY_KEY_REUSED' }, null, 2)]],
     },

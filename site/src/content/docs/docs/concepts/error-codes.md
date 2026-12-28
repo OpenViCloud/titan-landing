@@ -24,13 +24,13 @@ These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are ret
 
 ## Text we refuse
 
-To keep dangerous text out of the platform, a name or any other text you send is refused with `VALIDATION_ERROR` when it holds one of these. The `title` names the field.
+To keep dangerous text out of the platform, a name or any other text you send is refused with `VALIDATION_ERROR` when it holds one of these. The `title` names the field, unless the refused text is the name of a field or a query parameter itself.
 
 - One of the characters `<` `>` `'` `"` `;` `\` `$` `{` `}` `|` `&` `=` or a backtick, two hyphens in a row (`--`), or `/*`.
 - A tab, a line break or another control character.
 - One of these words standing on its own, in upper or lower case: `select`, `insert`, `update`, `delete`, `drop`, `alter`, `create`, `truncate`, `union`, `exec`, `execute`, `grant`, `revoke`. `update server` is refused; `update-server` is not.
 
-Letters with accents, spaces, dots, hyphens and underscores pass, unless the field has a stricter rule of its own. A VM's cloud-init document, a console password, an SSH public key, and a function's secret values and environment variables are not held to this list. An `Idempotency-Key` is, and holds at most 255 characters.
+Letters with accents, spaces, dots, hyphens and underscores pass, unless the field has a stricter rule of its own. These are not held to this list, and only a NUL character in them is refused: a VM's cloud-init document, a console password, an SSH public key, an API token or a function key you generate yourself, a console ticket, and the values of a function's secrets and environment variables (their names are held to it). An `Idempotency-Key` is, and holds at most 255 characters.
 
 ## Clusters, sizes and templates
 
@@ -136,7 +136,7 @@ A console connection that cannot reach the cluster closes with close code `4503`
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
 | `FUNCTION_NOT_FOUND` | 404 | The function does not exist, does not belong to your account, or was deleted. | Reload the functions list. |
-| `INVALID_STATUS` | 422 | The function, or one of its hostnames, is not in a state that allows this now: a deploy or a delete is still running, the version already runs, a hostname is still being added or deleted, or the function has never been deployed. The `title` says which. | Read the function again, wait for the running action to end, then try again. |
+| `INVALID_STATUS` | 422 | The function, or one of its hostnames, is not in a state that allows this now: a deploy or a delete is still running, a hostname is still being added or deleted, the function was deleted, has never been deployed, or is no longer on its cluster. The `title` says what is refused. | Read the function again. If an action is running, wait for it to end, then try again. If the function has never been deployed or is no longer on its cluster, deploy it first. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | The version does not exist, belongs to another function, or is no longer kept (only the five newest, the running one and the one being deployed are). | Deploy a version from the **Versions** tab, or upload a new one. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Your account already has 20 functions. | Delete a function you no longer need. |
 | `FUNCTION_INSTANCE_QUOTA_EXCEEDED` | 422 | Deploying this version would make your functions keep more than 10 instances running together. A version keeps instances running with no request through its `minInstances`; the total counts each function's running or deploying version, with this version in place of the running one. The `title` gives the total. | Deploy a version that keeps fewer instances (a lower `minInstances`), or first deploy a version that keeps fewer instances of another function. |

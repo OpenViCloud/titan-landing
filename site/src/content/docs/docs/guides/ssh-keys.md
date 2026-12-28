@@ -24,6 +24,7 @@ Accepted key types: `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-sha2-nistp384`,
 | A key with this name already exists | `SSH_KEY_NAME_TAKEN` | You already have another key with this name. |
 | SSH key limit reached — delete a key first | `SSH_KEY_QUOTA_EXCEEDED` | You have reached the number of SSH keys allowed. The default is 20 keys per account. |
 | Not an accepted public key. Use ed25519, ecdsa, or RSA of at least 2048 bits. | `VALIDATION_ERROR` | The pasted text is not one of the accepted key types or sizes. |
+| The request was refused: … | `VALIDATION_ERROR` | The name holds [text we refuse](/docs/concepts/error-codes/#text-we-refuse). The rest of the message says which. |
 
 ## Pick keys when you create a VM
 

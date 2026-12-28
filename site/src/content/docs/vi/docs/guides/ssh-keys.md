@@ -24,6 +24,7 @@ Loại key được chấp nhận: `ssh-ed25519`, `ecdsa-sha2-nistp256`, `ecdsa-
 | Đã có key trùng tên | `SSH_KEY_NAME_TAKEN` | Bạn đã có key khác cùng tên này. |
 | Đã đạt giới hạn số SSH key — hãy xoá bớt một key | `SSH_KEY_QUOTA_EXCEEDED` | Bạn đã đủ số SSH key được phép. Mặc định là 20 key mỗi tài khoản. |
 | Không phải public key được chấp nhận. Dùng ed25519, ecdsa hoặc RSA từ 2048 bit. | `VALIDATION_ERROR` | Đoạn văn bản dán vào không phải loại hay kích thước key được chấp nhận. |
+| Yêu cầu bị từ chối: … | `VALIDATION_ERROR` | Tên có [chữ không được nhận](/vi/docs/concepts/error-codes/#chữ-không-được-nhận). Phần sau của thông báo nói rõ là gì. |
 
 ## Chọn key khi tạo VM
 
