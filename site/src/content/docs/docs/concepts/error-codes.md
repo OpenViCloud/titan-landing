@@ -30,7 +30,7 @@ To keep dangerous text out of the platform, a name or any other text you send is
 - A tab, a line break or another control character.
 - One of these words standing on its own, in upper or lower case: `select`, `insert`, `update`, `delete`, `drop`, `alter`, `create`, `truncate`, `union`, `exec`, `execute`, `grant`, `revoke`. `update server` is refused; `update-server` is not.
 
-Letters with accents, spaces, dots, hyphens and underscores pass, unless the field has a stricter rule of its own. These are not held to this list: a VM's cloud-init document, a console password, an SSH public key, an API token or a function key you generate yourself, a console ticket, and the values of a function's secrets and environment variables (their names are held to it). They still may not hold a NUL character or broken Unicode, and each keeps its own rules for length and format. An `Idempotency-Key` is held to the list, and holds at most 255 characters.
+Letters with accents, spaces, dots, hyphens and underscores pass, unless the field has a stricter rule of its own. These are not held to this list: a VM's cloud-init document, a console password, an SSH public key, an API token or a function key you generate yourself, a console ticket, and the values of a function's secrets and environment variables (their names are held to it). They still may not hold a NUL character, and the limits of each field still apply. An `Idempotency-Key` is held to the list, and holds at most 255 characters.
 
 ## Clusters, sizes and templates
 

@@ -30,7 +30,7 @@ Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSP
 - Tab, xuống dòng hay ký tự điều khiển khác.
 - Một trong các từ sau khi đứng riêng, viết hoa hay viết thường: `select`, `insert`, `update`, `delete`, `drop`, `alter`, `create`, `truncate`, `union`, `exec`, `execute`, `grant`, `revoke`. `update server` bị từ chối; `update-server` thì không.
 
-Chữ có dấu, khoảng trắng, dấu chấm, gạch nối và gạch dưới đều được nhận, trừ khi field đó có quy tắc chặt hơn. Các thứ sau không theo danh sách này: tài liệu cloud-init của VM, mật khẩu console, SSH public key, API token hay key của function do bạn tự sinh, ticket console, và giá trị của secret và biến môi trường của function (tên của chúng thì vẫn theo). Chúng vẫn không được có ký tự NUL hay Unicode hỏng, và mỗi thứ có quy tắc riêng về độ dài và định dạng. `Idempotency-Key` thì theo danh sách này, và dài tối đa 255 ký tự.
+Chữ có dấu, khoảng trắng, dấu chấm, gạch nối và gạch dưới đều được nhận, trừ khi field đó có quy tắc chặt hơn. Các thứ sau không theo danh sách này: tài liệu cloud-init của VM, mật khẩu console, SSH public key, API token hay key của function do bạn tự sinh, ticket console, và giá trị của secret và biến môi trường của function (tên của chúng thì vẫn theo). Chúng vẫn không được có ký tự NUL, và giới hạn của từng field vẫn áp dụng. `Idempotency-Key` thì theo danh sách này, và dài tối đa 255 ký tự.
 
 ## Cluster, size và template
 
