@@ -8,7 +8,7 @@ Token API nằm ở mục **Tài khoản → Token API** trên thanh bên trái.
 ## Tạo token
 
 1. Ở trang **Token API**, bấm **Tạo token**.
-2. Điền **Tên**, tối đa 64 ký tự — đặt theo nơi sẽ dùng, ví dụ `ci-deploy`.
+2. Điền **Tên**, tối đa 64 ký tự — đặt theo nơi sẽ dùng, ví dụ `ci-deploy`. Một số ký tự và từ [không được nhận](/vi/docs/concepts/error-codes/#chữ-không-được-nhận).
 3. Chọn **Hết hạn sau**: 30 ngày, 90 ngày (mặc định), 1 năm, hoặc Không hết hạn.
 4. Bấm **Tạo token**.
 

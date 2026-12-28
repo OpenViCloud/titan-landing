@@ -9,7 +9,7 @@ When a request is refused, OpenViCloud returns a JSON body with a `code` field, 
 
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
-| `VALIDATION_ERROR` | 400 | The data you sent is not valid, for example a name is too long or a required field is missing. | Read the `title` field to see which field is wrong, fix it and send again. |
+| `VALIDATION_ERROR` | 400 | The data you sent is not valid, for example a name is too long, a required field is missing, or a text holds [something we refuse](#text-we-refuse). | Read the `title` field to see which field is wrong, fix it and send again. |
 | `IDEMPOTENCY_KEY_REQUIRED` | 400 | An API request that creates a resource is missing the `Idempotency-Key` header. | Add the `Idempotency-Key` header with a new value for each create. |
 | `IDEMPOTENCY_KEY_REUSED` | 422 | You reused an old `Idempotency-Key` for a request with different content. | Use a new key. |
 | `IDEMPOTENCY_IN_PROGRESS` | 409 | A request with the same `Idempotency-Key` is being processed. | Wait a moment, then send exactly that request again, with the same key. |
@@ -18,9 +18,19 @@ When a request is refused, OpenViCloud returns a JSON body with a `code` field, 
 | `TENANT_SUSPENDED` | 403 | Your account is suspended. You cannot change anything. | — |
 | `TENANT_NAME_TAKEN` | 409 | The name a new account gets (your username, or your email when there is none) already belongs to another account, so no account was made for you. | — |
 | `NOT_A_MEMBER` | 403 | You do not belong to any account. | Sign in with an account that has one, or [sign up](/docs/guides/sign-up/). |
-| `INTERNAL_ERROR` | 500 | A system error. | Try again in a few minutes. |
+| `INTERNAL_ERROR` | 500 | A system error. | Try again in a few minutes. If it keeps failing, contact us and quote the code in `title`. |
 
 These two account states (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) are returned with a body of `code` and `message`; unlike the other codes on this page, there is no `title` field to read.
+
+## Text we refuse
+
+To keep dangerous text out of the platform, a name or any other text you send is refused with `VALIDATION_ERROR` when it holds one of these. The `title` names the field.
+
+- One of the characters `<` `>` `'` `"` `;` `\` `$` `{` `}` `|` `&` `=` or a backtick, two hyphens in a row (`--`), or `/*`.
+- A tab, a line break or another control character.
+- One of these words standing on its own, in upper or lower case: `select`, `insert`, `update`, `delete`, `drop`, `alter`, `create`, `truncate`, `union`, `exec`, `execute`, `grant`, `revoke`. `update server` is refused; `update-server` is not.
+
+Letters with accents, spaces, dots, hyphens and underscores pass, unless the field has a stricter rule of its own. A VM's cloud-init document, a console password, an SSH public key, and a function's secret values and environment variables are not held to this list. An `Idempotency-Key` is, and holds at most 255 characters.
 
 ## Clusters, sizes and templates
 
@@ -126,6 +136,7 @@ A console connection that cannot reach the cluster closes with close code `4503`
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
 | `FUNCTION_NOT_FOUND` | 404 | The function does not exist, does not belong to your account, or was deleted. | Reload the functions list. |
+| `INVALID_STATUS` | 422 | The function, or one of its hostnames, is not in a state that allows this now: a deploy or a delete is still running, the version already runs, a hostname is still being added or deleted, or the function has never been deployed. The `title` says which. | Read the function again, wait for the running action to end, then try again. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | The version does not exist, belongs to another function, or is no longer kept (only the five newest, the running one and the one being deployed are). | Deploy a version from the **Versions** tab, or upload a new one. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Your account already has 20 functions. | Delete a function you no longer need. |
 | `FUNCTION_INSTANCE_QUOTA_EXCEEDED` | 422 | Deploying this version would make your functions keep more than 10 instances running together. A version keeps instances running with no request through its `minInstances`; the total counts each function's running or deploying version, with this version in place of the running one. The `title` gives the total. | Deploy a version that keeps fewer instances (a lower `minInstances`), or first deploy a version that keeps fewer instances of another function. |

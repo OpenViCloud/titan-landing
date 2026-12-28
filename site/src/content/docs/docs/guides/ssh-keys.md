@@ -8,7 +8,7 @@ SSH keys are under **Account → SSH keys** in the left sidebar.
 ## Add an SSH key
 
 1. On the **SSH keys** page, click **Add SSH key**.
-2. Fill in **Name**, at most 64 characters.
+2. Fill in **Name**, at most 64 characters. Some characters and words [are refused](/docs/concepts/error-codes/#text-we-refuse).
 3. Paste the public key into **Public key** — one public key line, for example the content of `~/.ssh/id_ed25519.pub`.
 4. Click **Add SSH key**.
 

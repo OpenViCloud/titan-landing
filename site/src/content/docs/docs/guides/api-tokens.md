@@ -8,7 +8,7 @@ API tokens are under **Account → API tokens** in the left sidebar. A token act
 ## Create a token
 
 1. On the **API tokens** page, click **Create token**.
-2. Fill in **Name**, at most 64 characters — name it after where it will be used, for example `ci-deploy`.
+2. Fill in **Name**, at most 64 characters — name it after where it will be used, for example `ci-deploy`. Some characters and words [are refused](/docs/concepts/error-codes/#text-we-refuse).
 3. Pick **Expires after**: 30 days, 90 days (the default), 1 year, or Never.
 4. Click **Create token**.
 

@@ -8,7 +8,7 @@ SSH key nằm ở mục **Tài khoản → SSH key** trên thanh bên trái.
 ## Thêm SSH key
 
 1. Ở trang **SSH key**, bấm **Thêm SSH key**.
-2. Điền **Tên**, tối đa 64 ký tự.
+2. Điền **Tên**, tối đa 64 ký tự. Một số ký tự và từ [không được nhận](/vi/docs/concepts/error-codes/#chữ-không-được-nhận).
 3. Dán public key vào ô **Public key** — một dòng public key, ví dụ nội dung của `~/.ssh/id_ed25519.pub`.
 4. Bấm **Thêm SSH key**.
 
