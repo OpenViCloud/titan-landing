@@ -9,7 +9,7 @@ Khi một yêu cầu bị từ chối, OpenViCloud trả về nội dung JSON c�
 
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
-| `VALIDATION_ERROR` | 400 | Dữ liệu gửi lên không hợp lệ, ví dụ tên quá dài hoặc thiếu trường bắt buộc. | Đọc trường `title` để biết trường nào sai, sửa rồi gửi lại. |
+| `VALIDATION_ERROR` | 400 | Dữ liệu gửi lên không hợp lệ, ví dụ tên quá dài, thiếu trường bắt buộc, hoặc đoạn chữ có [thứ chúng tôi không nhận](#chữ-không-được-nhận). | Đọc trường `title` để biết trường nào sai, sửa rồi gửi lại. |
 | `IDEMPOTENCY_KEY_REQUIRED` | 400 | Yêu cầu tạo tài nguyên qua API thiếu header `Idempotency-Key`. | Thêm header `Idempotency-Key` với một giá trị mới cho mỗi lần tạo. |
 | `IDEMPOTENCY_KEY_REUSED` | 422 | Bạn dùng lại một `Idempotency-Key` cũ cho một yêu cầu có nội dung khác. | Dùng một key mới. |
 | `IDEMPOTENCY_IN_PROGRESS` | 409 | Một yêu cầu cùng `Idempotency-Key` đang được xử lý. | Chờ một chút rồi gửi lại đúng yêu cầu đó, với cùng key. |
@@ -18,9 +18,19 @@ Khi một yêu cầu bị từ chối, OpenViCloud trả về nội dung JSON c�
 | `TENANT_SUSPENDED` | 403 | Tài khoản của bạn đang bị tạm khoá. Bạn không thay đổi được gì. | — |
 | `TENANT_NAME_TAKEN` | 409 | Tên tài khoản của bạn (tên đăng nhập, không có thì email) đã thuộc một tài khoản khác, nên tài khoản của bạn không được tạo. | — |
 | `NOT_A_MEMBER` | 403 | Bạn không thuộc tài khoản nào. | Đăng nhập bằng tài khoản đã có, hoặc [đăng ký](/vi/docs/guides/sign-up/). |
-| `INTERNAL_ERROR` | 500 | Lỗi phía hệ thống. | Thử lại sau ít phút. |
+| `INTERNAL_ERROR` | 500 | Lỗi phía hệ thống. | Thử lại sau ít phút. Nếu vẫn lỗi, liên hệ chúng tôi và gửi kèm mã trong `title`. |
 
 Hai mã trạng thái tài khoản này (`TENANT_PENDING_APPROVAL`, `TENANT_SUSPENDED`) trả về nội dung chỉ có `code` và `message`; khác các mã còn lại trên trang này, không có trường `title` để đọc.
+
+## Chữ không được nhận
+
+Để chữ nguy hiểm không vào hệ thống, tên hay bất kỳ đoạn chữ nào bạn gửi đều bị từ chối với `VALIDATION_ERROR` khi có một trong các thứ sau. Trường `title` nêu tên field, trừ khi chữ bị từ chối là chính tên field hay tên tham số query.
+
+- Một trong các ký tự `<` `>` `'` `"` `;` `\` `$` `{` `}` `|` `&` `=` hoặc dấu backtick, hai dấu gạch nối liền nhau (`--`), hoặc `/*`.
+- Tab, xuống dòng hay ký tự điều khiển khác.
+- Một trong các từ sau khi đứng riêng, viết hoa hay viết thường: `select`, `insert`, `update`, `delete`, `drop`, `alter`, `create`, `truncate`, `union`, `exec`, `execute`, `grant`, `revoke`. `update server` bị từ chối; `update-server` thì không.
+
+Chữ có dấu, khoảng trắng, dấu chấm, gạch nối và gạch dưới đều được nhận, trừ khi field đó có quy tắc chặt hơn. Các thứ sau không theo danh sách này: tài liệu cloud-init của VM, mật khẩu console, SSH public key, API token hay key của function do bạn tự sinh, ticket console, và giá trị của secret và biến môi trường của function (tên của chúng thì vẫn theo). Chúng vẫn không được có ký tự NUL, và giới hạn của từng field vẫn áp dụng. `Idempotency-Key` thì theo danh sách này, và dài tối đa 255 ký tự.
 
 ## Cluster, size và template
 
@@ -126,6 +136,7 @@ Kết nối console không tới được cluster thì đóng với mã đóng `
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
 | `FUNCTION_NOT_FOUND` | 404 | Function không tồn tại, không thuộc tài khoản của bạn, hoặc đã bị xoá. | Tải lại danh sách function. |
+| `INVALID_STATUS` | 422 | Function, hoặc một hostname của nó, chưa ở trạng thái cho phép việc này: đang deploy hay đang xoá, hostname đang được thêm hay xoá, function đã bị xoá, chưa deploy lần nào, hoặc không còn trên cluster. Trường `title` nói việc gì bị từ chối. | Đọc lại function. Có thao tác đang chạy thì chờ xong rồi thử lại. Function chưa deploy lần nào hay không còn trên cluster thì deploy trước. |
 | `FUNCTION_VERSION_NOT_FOUND` | 404 | Phiên bản không tồn tại, thuộc function khác, hoặc không còn được giữ (chỉ giữ năm phiên bản mới nhất, phiên bản đang chạy và phiên bản đang deploy). | Deploy một phiên bản ở tab **Phiên bản**, hoặc tải lên phiên bản mới. |
 | `FUNCTION_QUOTA_EXCEEDED` | 422 | Tài khoản của bạn đã có 20 function. | Xoá một function không còn cần. |
 | `FUNCTION_INSTANCE_QUOTA_EXCEEDED` | 422 | Deploy phiên bản này làm các function của bạn giữ chạy quá 10 instance cùng lúc. Một phiên bản giữ instance chạy khi không có request qua `minInstances` của nó; tổng tính phiên bản đang chạy hay đang deploy của mỗi function, với phiên bản này thay phiên bản đang chạy của function đó. `title` nêu tổng. | Deploy một phiên bản giữ ít instance hơn (`minInstances` thấp hơn), hoặc trước đó deploy một phiên bản giữ ít instance hơn của function khác. |

@@ -8,7 +8,7 @@ Volume là ổ đĩa dữ liệu riêng, tách khỏi VM. Mọi thao tác nằm 
 ## Tạo volume
 
 1. Bấm **Tạo ổ đĩa**.
-2. Điền **Tên**, tối đa 100 ký tự.
+2. Điền **Tên**, tối đa 100 ký tự. Một số ký tự và từ [không được nhận](/vi/docs/concepts/error-codes/#chữ-không-được-nhận).
 3. Chọn **Cluster**. Volume chỉ gắn được vào VM cùng cluster.
 4. Chọn **Cấu hình ổ đĩa**. Hiện chỉ có một loại: **Standard**.
 5. Điền **Dung lượng (GB)**, lớn hơn 0.
