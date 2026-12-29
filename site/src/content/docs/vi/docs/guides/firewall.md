@@ -9,7 +9,7 @@ Mọi firewall rule bạn thêm đều là rule **cho phép (allow)**. Traffic k
 
 - Network mới hiện "Chiều vào từ ngoài mạng: bị chặn trừ khi có quy tắc cho phép" và "Chiều ra: cho phép". Traffic từ Internet chỉ tới được VM có [IPv6 công khai](/vi/docs/guides/public-ipv6/) ở những cổng rule Ingress của bạn mở. Điều này không chặn traffic giữa các VM cùng network.
 - Network tạo trước khi có mặc định này mà không đặt chính sách — mọi network tạo từ portal trước đó — hiện "Chiều vào từ ngoài mạng: cho phép" và "Chiều ra: cho phép": mọi cổng đều mở, và rule không đóng được cổng nào.
-- Network tạo qua API hay [Terraform](/vi/docs/guides/terraform/) với chính sách chiều ra Deny hiện "Chiều ra: bị chặn trừ khi có quy tắc cho phép": VM chỉ ra ngoài, và tới các VM khác, ở chỗ rule Egress cho phép.
+- Network tạo qua API hay [Terraform](/vi/docs/guides/terraform/) với chính sách chiều ra Deny hiện "Chiều ra: bị chặn trừ khi có quy tắc cho phép": VM chỉ ra ngoài được ở chỗ rule Egress cho phép. Để các VM tới được nhau, traffic đó cần một rule Egress và, khi chính sách chiều vào cũng là Deny, thêm một rule Ingress.
 
 Network `default` của tài khoản bạn, nếu có (xem [network mặc định của bạn](/vi/docs/guides/network/#network-mặc-định-của-bạn)), thường đã mở sẵn sáu rule Ingress khi đã sẵn sàng: TCP cổng 22 (SSH), 80 (HTTP) và 443 (HTTPS), mỗi cổng từ `::/0` và từ `0.0.0.0/0`. Network bạn tự tạo thì chưa có rule nào — tự thêm rule như hướng dẫn bên dưới.
 

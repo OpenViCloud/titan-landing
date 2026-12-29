@@ -16,7 +16,7 @@ A VM reaches the Internet only over IPv6, and only on a network created with pub
 A network's default policy decides what happens to traffic that matches no [firewall rule](/docs/guides/firewall/). It is set when the network is created and cannot be changed afterwards.
 
 - A new network blocks inbound traffic from outside the network and allows outbound traffic. To reach a VM from the Internet, add a rule — for example Ingress TCP 22 for SSH.
-- Blocking inbound traffic does not block traffic between VMs of the same network.
+- Blocking inbound traffic does not block traffic between VMs of the same network, unless the network blocks outbound traffic too.
 - A network created before this default without a policy — every network created from the portal before then — allows all traffic in both directions. On such a network with public IPv6 enabled, every port of every VM is open to the Internet, and rules cannot close a port. To get the new default, create a new network and create new VMs on it.
 
 ## Functions are not available yet

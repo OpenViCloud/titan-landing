@@ -9,7 +9,7 @@ Every firewall rule you add is an **allow** rule. What happens to traffic no rul
 
 - A new network shows "Inbound from outside the network: blocked unless a rule allows it" and "Outbound: allowed". Traffic from the Internet reaches a VM with [public IPv6](/docs/guides/public-ipv6/) only on the ports your Ingress rules open. This does not block traffic between VMs of the same network.
 - A network created before this default without a policy — every network created from the portal before then — shows "Inbound from outside the network: allowed" and "Outbound: allowed": every port is open, and rules cannot close one.
-- A network created over the API or [Terraform](/docs/guides/terraform/) with a Deny outbound policy shows "Outbound: blocked unless a rule allows it": VMs reach out, and reach each other, only where an Egress rule allows it.
+- A network created over the API or [Terraform](/docs/guides/terraform/) with a Deny outbound policy shows "Outbound: blocked unless a rule allows it": VMs reach out only where an Egress rule allows it. To reach each other they need an Egress rule on that traffic and, when the inbound policy is Deny too, an Ingress rule.
 
 Your account's `default` network, if you have one (see [networks](/docs/guides/network/#your-default-network)), normally has six Ingress rules open once it is ready: TCP ports 22 (SSH), 80 (HTTP) and 443 (HTTPS), each from `::/0` and from `0.0.0.0/0`. A network you create yourself starts with no rules — add your own as described below.
 

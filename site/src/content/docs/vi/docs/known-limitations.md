@@ -16,7 +16,7 @@ VM chỉ ra được Internet qua IPv6, và chỉ trên network được tạo c
 Chính sách mặc định của network quyết định traffic không khớp [rule firewall](/vi/docs/guides/firewall/) nào đi về đâu. Nó được đặt lúc tạo network và không đổi được về sau.
 
 - Network mới chặn traffic từ ngoài network đi vào và cho traffic đi ra. Muốn vào VM từ Internet, hãy thêm rule — ví dụ Ingress TCP 22 để SSH.
-- Chặn chiều vào không chặn traffic giữa các VM cùng network.
+- Chặn chiều vào không chặn traffic giữa các VM cùng network, trừ khi network cũng chặn chiều ra.
 - Network tạo trước khi có mặc định này mà không đặt chính sách — mọi network tạo từ portal trước đó — cho phép mọi traffic cả hai chiều. Trên network như vậy có bật IPv6 công khai, mọi cổng của mọi VM đều mở ra Internet, và rule không đóng được cổng nào. Muốn có mặc định mới, hãy tạo network mới và tạo VM mới trên đó.
 
 ## Function chưa có

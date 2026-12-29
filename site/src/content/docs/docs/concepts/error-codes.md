@@ -10,6 +10,7 @@ When a request is refused, OpenViCloud returns a JSON body with a `code` field, 
 | Code | HTTP | Meaning | What to do |
 |----|------|---------|----------------|
 | `VALIDATION_ERROR` | 400 | The data you sent is not valid, for example a name is too long, a required field is missing, or a text holds [something we refuse](#text-we-refuse). | Read the `title` field to see which field is wrong, fix it and send again. |
+| `REQUEST_TOO_LARGE` | 413 | The body of the request is larger than the API accepts. | Send less data in one request. |
 | `IDEMPOTENCY_KEY_REQUIRED` | 400 | An API request that creates a resource is missing the `Idempotency-Key` header. | Add the `Idempotency-Key` header with a new value for each create. |
 | `IDEMPOTENCY_KEY_REUSED` | 422 | You reused an old `Idempotency-Key` for a request with different content. | Use a new key. |
 | `IDEMPOTENCY_IN_PROGRESS` | 409 | A request with the same `Idempotency-Key` is being processed. | Wait a moment, then send exactly that request again, with the same key. |

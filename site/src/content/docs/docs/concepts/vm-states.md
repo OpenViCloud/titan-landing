@@ -52,8 +52,7 @@ Some notes:
 - **Stop** asks the VM's operating system to shut down and waits up to the VM's stop timeout (120 seconds by default, 30 to 1800); a VM that has not shut down by then has its power cut, like pulling the plug. A VM in `Error` has its power cut at once. Details in the [VM guide](/docs/guides/vm/#stop-start-and-resume).
 - You cannot create a snapshot or attach a volume while the VM is `Stopping`, `Deleting` or `Snapshotting`, or when the VM is in `Error`. You cannot create a snapshot while the VM is `Starting`; wait until it has started.
 - While a snapshot of the VM is being created or reverted, the VM shows `Snapshotting`. You cannot start, stop or delete it, and you cannot open an SSH or console session to it, until the snapshot is done.
-- While the VM is `Creating`, **Delete** is disabled. Wait until it is no longer `Creating`, then delete it.
-- While the VM is `Starting` or `Stopping`, you can still click **Delete**, but the delete is refused (error code `VM_INVALID_STATUS`). Wait until the VM has started or stopped, then delete it.
+- While the VM is `Creating`, `Starting` or `Stopping`, **Delete** is disabled, and a delete sent over the API is refused (error code `VM_INVALID_STATUS`). Wait until the VM has left that state, then delete it.
 - If you click Stop, Start or Resume in a state that does not allow it, the portal shows *VM is not in a valid state for this action* (error code `VM_INVALID_STATUS`).
 
 ## When the VM changes state by itself
