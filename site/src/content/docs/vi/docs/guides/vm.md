@@ -94,7 +94,7 @@ Xoá không chờ hệ điều hành: VM bị ngắt nguồn rồi bị xoá. Xo
 Bạn chưa xoá được VM trong bốn trường hợp:
 
 - VM còn đang được tạo. Nút **Xoá** bị tắt khi VM đang **Creating**; chờ VM rời **Creating** rồi hãy xoá.
-- VM đang **Starting** hoặc **Stopping**. Nút vẫn bấm được, nhưng yêu cầu bị từ chối (mã `VM_INVALID_STATUS`). Chờ bật hoặc tắt xong rồi hãy xoá.
+- VM đang **Starting** hoặc **Stopping**. Nút bị tắt, và yêu cầu gửi qua API bị từ chối (mã `VM_INVALID_STATUS`). Chờ bật hoặc tắt xong rồi hãy xoá.
 - Một snapshot của VM đang được tạo hoặc đang quay về. VM hiện **Snapshotting** và nút **Xoá** bị tắt. Chờ snapshot xong rồi xoá lại.
 - Một load balancer đang gửi traffic tới VM này: "Chưa xoá được: một load balancer đang gửi traffic tới máy ảo này — gỡ nó khỏi load balancer trước" (mã `VM_IS_LOAD_BALANCER_BACKEND`). Xem [load balancer](/vi/docs/guides/load-balancer/).
 

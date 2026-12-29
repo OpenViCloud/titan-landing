@@ -10,6 +10,7 @@ Khi một yêu cầu bị từ chối, OpenViCloud trả về nội dung JSON c�
 | Mã | HTTP | Ý nghĩa | Bạn nên làm gì |
 |----|------|---------|----------------|
 | `VALIDATION_ERROR` | 400 | Dữ liệu gửi lên không hợp lệ, ví dụ tên quá dài, thiếu trường bắt buộc, hoặc đoạn chữ có [thứ chúng tôi không nhận](#chữ-không-được-nhận). | Đọc trường `title` để biết trường nào sai, sửa rồi gửi lại. |
+| `REQUEST_TOO_LARGE` | 413 | Nội dung yêu cầu lớn hơn mức API nhận. | Gửi ít dữ liệu hơn trong một yêu cầu. |
 | `IDEMPOTENCY_KEY_REQUIRED` | 400 | Yêu cầu tạo tài nguyên qua API thiếu header `Idempotency-Key`. | Thêm header `Idempotency-Key` với một giá trị mới cho mỗi lần tạo. |
 | `IDEMPOTENCY_KEY_REUSED` | 422 | Bạn dùng lại một `Idempotency-Key` cũ cho một yêu cầu có nội dung khác. | Dùng một key mới. |
 | `IDEMPOTENCY_IN_PROGRESS` | 409 | Một yêu cầu cùng `Idempotency-Key` đang được xử lý. | Chờ một chút rồi gửi lại đúng yêu cầu đó, với cùng key. |

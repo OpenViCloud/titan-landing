@@ -52,8 +52,7 @@ Một số lưu ý:
 - Nút **Tắt** yêu cầu hệ điều hành của VM tự tắt và chờ tối đa thời gian dừng của VM (mặc định 120 giây, từ 30 đến 1800); hết thời gian đó mà VM chưa tắt thì mới bị ngắt nguồn, giống như rút điện. VM ở `Error` bị ngắt nguồn ngay. Chi tiết ở [hướng dẫn VM](/vi/docs/guides/vm/#stop-start-và-resume).
 - Bạn không tạo snapshot hay gắn volume được khi VM đang `Stopping`, `Deleting` hoặc `Snapshotting`, hoặc khi VM ở `Error`. Bạn không tạo snapshot được khi VM đang `Starting`; chờ VM bật xong.
 - Khi một snapshot của VM đang được tạo hoặc đang quay về, VM hiện `Snapshotting`. Bạn không bật, tắt, xoá hay mở phiên SSH hoặc console tới VM được cho tới khi snapshot xong.
-- Khi VM đang `Creating`, nút **Xoá** bị tắt. Chờ VM rời `Creating` rồi hãy xoá.
-- Khi VM đang `Starting` hoặc `Stopping`, bạn vẫn bấm được **Xoá**, nhưng yêu cầu xoá bị từ chối (mã lỗi `VM_INVALID_STATUS`). Chờ VM bật hoặc tắt xong rồi hãy xoá.
+- Khi VM đang `Creating`, `Starting` hoặc `Stopping`, nút **Xoá** bị tắt, và yêu cầu xoá gửi qua API bị từ chối (mã lỗi `VM_INVALID_STATUS`). Chờ VM rời trạng thái đó rồi hãy xoá.
 - Nếu bạn bấm Tắt, Bật hoặc Tiếp tục ở trạng thái không hợp lệ, portal báo *VM không ở trạng thái phù hợp cho thao tác này* (mã lỗi `VM_INVALID_STATUS`).
 
 ## Khi VM tự đổi trạng thái
