@@ -35,7 +35,7 @@ Bạn có thể đổi tên bằng nút **Đổi tên** trên dòng của networ
 
 ## Dải CIDR
 
-Nếu bạn tự chọn CIDR, dải đó không được chồng lên dải của một network khác trong tài khoản, kể cả network đang tạo hoặc đang xoá. Nếu chồng, portal báo "CIDR này trùng với một mạng đã có" (mã `NETWORK_CIDR_OVERLAP`). Luật này chỉ xét các network của bạn. Tài khoản khác dùng cùng dải không ảnh hưởng tới bạn.
+Nếu bạn tự chọn CIDR, dải đó không được chồng lên dải của một network khác trong tài khoản, kể cả network đang xoá, hoặc đang tạo với dải bạn tự chọn. Nếu chồng, portal báo "CIDR này trùng với một mạng đã có" (mã `NETWORK_CIDR_OVERLAP`). Luật này chỉ xét các network của bạn. Tài khoản khác dùng cùng dải không ảnh hưởng tới bạn.
 
 Địa chỉ IPv4 trong network chỉ để các VM trên cùng network nói chuyện với nhau. Network không có đường ra Internet qua IPv4. Xem [giới hạn hiện tại](/vi/docs/known-limitations/).
 
