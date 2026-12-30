@@ -82,7 +82,6 @@ Kết nối console không tới được cluster thì đóng với mã đóng `
 | `FIREWALL_QUOTA_EXCEEDED` | 422 | Network đã có đủ số firewall rule tối đa. | Xoá bớt rule trên network đó. |
 | `FIREWALL_NETWORK_NOT_READY` | 422 | Network chưa tạo xong nên chưa thêm firewall rule được. | Chờ network tạo xong rồi thêm rule. |
 | `FIREWALL_RULE_NOT_READY` | 422 | Rule còn đang được tạo nên chưa xoá được. | Chờ rule tạo xong rồi xoá. |
-| `FIREWALL_RULE_INVALID_STATE` | 422 | Rule đang ở trạng thái không xoá được. | Tải lại trang để xem trạng thái mới của rule. |
 | `FIREWALL_RULE_NOT_FOUND` | 404 | Rule không tồn tại, hoặc thuộc network khác. | Tải lại danh sách rule. |
 | `IPV6_QUOTA_EXCEEDED` | 422 | Bạn đã dùng hết số network được bật IPv6 công khai. | Xoá một network đang bật IPv6, hoặc tạo network này không bật IPv6. |
 | `IPV6_NOT_AVAILABLE` | 422 | Cluster không có IPv6 công khai, hoặc đã hết dải địa chỉ trống ở cluster đó. | Chọn cluster khác, hoặc tạo network không bật IPv6 công khai. |
