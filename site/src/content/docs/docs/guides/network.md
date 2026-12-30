@@ -35,7 +35,7 @@ You can rename a network with the **Rename** button on its row. The new name fol
 
 ## CIDR range
 
-If you choose a CIDR yourself, it must not overlap the range of another network in your account that has been created, including a network that is being deleted. If it overlaps, the portal shows "This CIDR overlaps with an existing network" (code `NETWORK_CIDR_OVERLAP`). This rule only looks at your own networks. Other accounts using the same range do not affect you.
+If you choose a CIDR yourself, it must not overlap the range of another network in your account, including one that is being deleted, or still being created with a range you chose. If it overlaps, the portal shows "This CIDR overlaps with an existing network" (code `NETWORK_CIDR_OVERLAP`). This rule only looks at your own networks. Other accounts using the same range do not affect you.
 
 IPv4 addresses in a network only let VMs on the same network talk to each other. The network has no route to the Internet over IPv4. See [known limitations](/docs/known-limitations/).
 

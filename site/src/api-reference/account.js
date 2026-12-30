@@ -252,8 +252,8 @@ export const billing = {
         dueAt: t('7 days after <code>issuedAt</code>.', '7 ngày sau <code>issuedAt</code>.'),
         paidAt: t('When it was paid.', 'Lúc hoá đơn được trả.'),
         paidBy: t(
-          '<code>wallet</code> when paid from the wallet, <code>system</code> when the total is 0. Any other value: OpenViCloud recorded the payment.',
-          '<code>wallet</code> khi trả bằng ví, <code>system</code> khi tổng bằng 0. Giá trị khác: OpenViCloud đã ghi nhận khoản thanh toán.',
+          '<code>wallet</code> when paid from the wallet, <code>system</code> when the total is 0, <code>admin</code> when OpenViCloud recorded the payment.',
+          '<code>wallet</code> khi trả bằng ví, <code>system</code> khi tổng bằng 0, <code>admin</code> khi OpenViCloud đã ghi nhận khoản thanh toán.',
         ),
         total: t('The sum of the lines, in whole VND.', 'Tổng các dòng, VND nguyên.'),
         currency: currencyNote,

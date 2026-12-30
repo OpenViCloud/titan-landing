@@ -82,7 +82,6 @@ A console connection that cannot reach the cluster closes with close code `4503`
 | `FIREWALL_QUOTA_EXCEEDED` | 422 | The network already has the maximum number of firewall rules. | Delete some rules on that network. |
 | `FIREWALL_NETWORK_NOT_READY` | 422 | The network is not created yet, so firewall rules cannot be added. | Wait for the network to be created, then add the rule. |
 | `FIREWALL_RULE_NOT_READY` | 422 | The rule is still being created, so it cannot be deleted. | Wait for the rule to be created, then delete it. |
-| `FIREWALL_RULE_INVALID_STATE` | 422 | The rule is in a state where it cannot be deleted. | Reload the page to see the rule's new state. |
 | `FIREWALL_RULE_NOT_FOUND` | 404 | The rule does not exist, or belongs to another network. | Reload the rule list. |
 | `IPV6_QUOTA_EXCEEDED` | 422 | You have used up the number of networks with public IPv6 enabled. | Delete a network that has public IPv6, or create this network without it. |
 | `IPV6_NOT_AVAILABLE` | 422 | The cluster has no public IPv6 available, or no free address range is left in that cluster. | Choose another cluster, or create the network without public IPv6. |

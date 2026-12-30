@@ -46,7 +46,7 @@ export const virtualMachines = {
         publicIpv6Address: t('Set only when the network has public IPv6.', 'Chỉ có khi network bật IPv6 công khai.'),
         vmOfferingId: t('The size.', 'Cỡ máy.'),
         templateId: t('The operating system.', 'Hệ điều hành.'),
-        diskSizeGb: t('Root disk size asked at creation, in GiB. <code>0</code> means none was sent.', 'Cỡ đĩa gốc đã yêu cầu lúc tạo, tính bằng GiB. <code>0</code> nghĩa là không gửi cỡ.'),
+        diskSizeGb: t('Root disk size asked at creation, in GiB. <code>0</code> means none was sent: the disk is 10 GiB.', 'Cỡ đĩa gốc đã yêu cầu lúc tạo, tính bằng GiB. <code>0</code> nghĩa là không gửi cỡ: đĩa là 10 GiB.'),
         userData: t('The cloud-init document sent at creation.', 'Tài liệu cloud-init gửi lúc tạo.'),
         stopTimeoutSeconds: t('How long a stop waits before power is cut.', 'Lệnh tắt chờ bao lâu trước khi ngắt nguồn.'),
         requestFailureReason: t('Why a request on the VM gave up. It can come from an earlier request: a start or stop that succeeds clears it.', 'Vì sao một yêu cầu trên VM đã bỏ cuộc. Nó có thể là của một yêu cầu cũ: một lần bật hay tắt thành công sẽ xoá giá trị này.'),
@@ -77,7 +77,7 @@ export const virtualMachines = {
         sshKeyIds: t('Up to 10 saved SSH keys, added for the user <code>ubuntu</code>.', 'Tối đa 10 SSH key đã lưu, thêm cho user <code>ubuntu</code>.'),
         userData: t('A cloud-init document run on first boot. Up to 32768 bytes.', 'Tài liệu cloud-init chạy ở lần khởi động đầu. Tối đa 32768 byte.'),
         stopTimeoutSeconds: t('30 to 1800. Default 120.', 'Từ 30 đến 1800. Mặc định 120.'),
-        diskSizeGb: t('Root disk size in GiB, above 0. Optional.', 'Cỡ đĩa gốc tính bằng GiB, lớn hơn 0. Không bắt buộc.'),
+        diskSizeGb: t('Root disk size in GiB, above 0. Optional: without it the disk is 10 GiB.', 'Cỡ đĩa gốc tính bằng GiB, lớn hơn 0. Không bắt buộc: không gửi thì đĩa là 10 GiB.'),
         consolePassword: t('Deprecated. 12 to 72 characters. If sent, it still sets a password for the user <code>ubuntu</code>. The console asks for no password.', 'Không còn dùng. Từ 12 đến 72 ký tự. Nếu gửi, nó vẫn đặt mật khẩu cho user <code>ubuntu</code>. Console không hỏi mật khẩu.'),
       },
       errors: [
